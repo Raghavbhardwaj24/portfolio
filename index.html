@@ -3,775 +3,1101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Raghav Bharadwaj</title>
-  <meta name="description" content="Raghav Bharadwaj — I build agentic AI systems that hold up outside the demo. Multi-agent architectures, MCP tool boundaries, production data platforms. MSc AI and Medical Imaging at UCL from September 2026.">
-  <meta property="og:title" content="Raghav Bharadwaj">
-  <meta property="og:description" content="I build agentic AI systems that hold up outside the demo.">
+  <title>Raghav Bharadwaj · AI/ML engineer, London</title>
+  <meta name="description" content="Raghav Bharadwaj builds agentic AI systems that hold up outside the demo: multi-agent architectures, MCP tool gateways and retrieval over enterprise data. Four years of production AI; now on the MSc AI and Medical Imaging at UCL, London.">
+  <link rel="canonical" href="https://raghavbhardwaj24.github.io/portfolio/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1118'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%234ccfe6' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Verdana,sans-serif' font-size='34' font-weight='700' fill='%234ccfe6'%3ER%3C/text%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0a1118">
+  <meta name="color-scheme" content="dark">
+
   <meta property="og:type" content="profile">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
-</head>
-<body>
+  <meta property="og:site_name" content="Raghav Bharadwaj">
+  <meta property="og:title" content="Raghav Bharadwaj · AI/ML engineer">
+  <meta property="og:description" content="I build agentic AI systems that hold up outside the demo. Try a replay of one, and see the outcomes, projects and career behind it.">
+  <meta property="og:url" content="https://raghavbhardwaj24.github.io/portfolio/">
+  <meta property="og:image" content="https://raghavbhardwaj24.github.io/portfolio/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Raghav Bharadwaj, AI/ML engineer: I build agentic AI systems that hold up outside the demo.">
+  <meta property="profile:first_name" content="Raghav">
+  <meta property="profile:last_name" content="Bharadwaj">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Raghav Bharadwaj",
+    "url": "https://raghavbhardwaj24.github.io/portfolio/",
+    "jobTitle": "AI/ML Engineer",
+    "email": "mailto:raghhavbharadwaj@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "University College London" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Patna" },
+    "sameAs": ["https://www.linkedin.com/in/raghav-bharadwaj-204995192"],
+    "knowsAbout": ["Agentic AI", "Multi-agent systems", "Model Context Protocol", "Retrieval-augmented generation", "LangGraph", "Databricks", "Medical imaging"]
+  }
+  </script>
+
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Atkinson Hyperlegible Next and Mono, self-hosted (SIL Open Font License, see fonts/OFL.txt) */
+  @font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    src: url("fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 800; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: "Atkinson Hyperlegible Next";
+    src: url("fonts/atkinson-hyperlegible-next-latin-wght-italic.woff2") format("woff2");
+    font-weight: 200 800; font-style: italic; font-display: swap;
+  }
+  @font-face {
+    font-family: "Atkinson Hyperlegible Mono";
+    src: url("fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 800; font-style: normal; font-display: swap;
+  }
+
+  /* Reading-room palette. Colour carries meaning:
+     cyan = system paths and anything you can click; yellow = measurements and the current selection. */
   :root {
-    --ground:      #f6f8f9;
-    --surface:     #ffffff;
-    --ink:         #13181d;
-    --ink-soft:    #3a434e;
-    --muted:       #5b6572;
-    --line:        #dfe4e9;
-    --line-soft:   #eaeef1;
-    --edge:        #9aa5b1;
-    --accent:      #1e5c7a;
-    --accent-ink:  #17495f;
-    --accent-soft: #e7eff3;
-    --focus:       #1e5c7a;
+    --room:        #0a1118;   /* page */
+    --viewer:      #101a24;   /* console, open panels */
+    --grid:        #1e2b38;   /* hairlines */
+    --grid-strong: #2e4052;   /* idle borders */
+    --wire:        #50657a;   /* idle diagram edges */
+    --film:        #e3ebf0;   /* text */
+    --fog:         #93a3b2;   /* secondary text */
+    --cyan:        #4ccfe6;   /* paths, links, focus */
+    --cyan-deep:   #0f2a35;   /* lit node fill */
+    --caliper:     #f2c14e;   /* measurements, selection */
+    --signal:      #ff8a7a;   /* errors inside the replay only */
 
-    --serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
-    --sans:  "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    --mono:  "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-    color-scheme: light;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground:      #0f1317;
-      --surface:     #161c23;
-      --ink:         #e5eaef;
-      --ink-soft:    #c3ccd5;
-      --muted:       #8f98a4;
-      --line:        #242b33;
-      --line-soft:   #1c222a;
-      --edge:        #5a6673;
-      --accent:      #6fb6d6;
-      --accent-ink:  #8ec8e2;
-      --accent-soft: #16232b;
-      --focus:       #6fb6d6;
-      color-scheme: dark;
-    }
-  }
-
-  :root[data-theme="dark"] {
-    --ground:      #0f1317;
-    --surface:     #161c23;
-    --ink:         #e5eaef;
-    --ink-soft:    #c3ccd5;
-    --muted:       #8f98a4;
-    --line:        #242b33;
-    --line-soft:   #1c222a;
-    --edge:        #5a6673;
-    --accent:      #6fb6d6;
-    --accent-ink:  #8ec8e2;
-    --accent-soft: #16232b;
-    --focus:       #6fb6d6;
+    --sans: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "Atkinson Hyperlegible Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     color-scheme: dark;
   }
 
-  * { box-sizing: border-box; }
-
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
     margin: 0;
-    background: var(--ground);
-    color: var(--ink);
+    background: var(--room);
+    color: var(--film);
     font-family: var(--sans);
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+  code { font-family: var(--mono); font-size: .9em; background: rgba(255, 255, 255, .06); padding: 1px 5px; border-radius: 4px; }
 
-  a { color: var(--accent-ink); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
-    border-radius: 2px;
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
-
-  p { margin: 0; }
-
   .skip {
-    position: absolute; left: -9999px; top: 0;
-    background: var(--surface); color: var(--ink);
-    padding: 10px 16px; z-index: 10; border: 1px solid var(--line);
+    position: absolute; left: -9999px; top: 10px; z-index: 50;
+    background: var(--viewer); color: var(--film); padding: 10px 14px;
+    border: 1px solid var(--grid-strong); border-radius: 6px;
   }
-  .skip:focus { left: 12px; top: 12px; }
+  .skip:focus { left: 12px; }
 
-  /* ---------- shell ---------- */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 
-  .page {
-    max-width: 1140px;
-    margin: 0 auto;
-    padding: 0 32px 96px;
-    display: grid;
-    grid-template-columns: 268px minmax(0, 1fr);
-    gap: 80px;
-    align-items: start;
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(10, 17, 24, .9);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--grid);
   }
-
-  /* ---------- left rail ---------- */
-
-  .rail {
-    position: sticky;
-    top: 0;
-    padding: 72px 0 40px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
+  .topbar-inner { display: flex; align-items: center; gap: 28px; height: 60px; }
+  .brand { color: var(--film); text-decoration: none; font-weight: 700; letter-spacing: -.01em; margin-right: auto; }
+  .topbar nav ul { display: flex; gap: 24px; }
+  .topbar nav a { color: var(--fog); text-decoration: none; font-size: .95rem; }
+  .topbar nav a:hover { color: var(--film); }
+  .topbar nav a[aria-current="true"] {
+    color: var(--film); text-decoration: underline; text-decoration-color: var(--caliper);
+    text-decoration-thickness: 2px; text-underline-offset: 8px;
   }
 
-  .name {
-    font-family: var(--serif);
-    font-weight: 600;
-    font-size: 1.9rem;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    margin: 0;
-    text-wrap: balance;
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
+    border-radius: 8px; border: 1px solid var(--grid-strong); background: transparent;
+    color: var(--film); font: 600 .98rem/1 var(--sans); text-decoration: none; cursor: pointer;
+    transition: border-color .15s, box-shadow .15s;
   }
+  .btn:hover { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(76, 207, 230, .12); }
+  .btn-primary { background: var(--cyan); border-color: var(--cyan); color: #06161d; }
+  .btn-primary:hover { box-shadow: 0 0 24px -4px rgba(76, 207, 230, .75); }
+  .btn-small { min-height: 36px; padding: 0 14px; font-size: .9rem; }
+  .btn-quiet { min-height: 32px; padding: 0 12px; font-size: .88rem; font-weight: 500; }
+  .btn[disabled] { opacity: .45; cursor: default; box-shadow: none; border-color: var(--grid-strong); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
-  .role {
-    font-size: 0.95rem;
-    color: var(--ink-soft);
-    margin: 8px 0 0;
-    max-width: 25ch;
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 56px; align-items: start; padding-top: 40px; padding-bottom: 32px;
   }
-
-  .status {
-    font-family: var(--mono);
-    font-size: 0.735rem;
-    line-height: 1.7;
-    color: var(--muted);
-    border-left: 2px solid var(--accent);
-    padding-left: 12px;
-  }
-  .status strong { color: var(--ink-soft); font-weight: 500; }
-
-  .rail-nav ol {
-    list-style: none; margin: 0; padding: 0;
-    display: flex; flex-direction: column; gap: 2px;
-  }
-  .rail-nav a {
-    font-family: var(--mono);
-    font-size: 0.755rem;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: block;
-    padding: 3px 0 3px 20px;
-    position: relative;
-    transition: color 140ms ease;
-  }
-  .rail-nav a::before {
-    content: "";
-    position: absolute; left: 0; top: 50%;
-    width: 10px; height: 1px;
-    background: var(--line);
-    transition: width 160ms ease, background-color 160ms ease;
-  }
-  .rail-nav a:hover { color: var(--ink); text-decoration: none; }
-  .rail-nav a[aria-current="true"] { color: var(--ink); }
-  .rail-nav a[aria-current="true"]::before { width: 14px; background: var(--accent); }
-
-  .rail-contact {
-    display: flex; flex-direction: column; gap: 4px;
-    font-size: 0.85rem;
-  }
-
-  /* ---------- content ---------- */
-
-  .content {
-    padding: 72px 0 0;
-    max-width: 720px;
-    display: flex;
-    flex-direction: column;
-    gap: 68px;
-  }
-
-  section { scroll-margin-top: 32px; }
-
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 22px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--line);
-    display: block;
-    font-weight: 400;
-  }
-
+  .nw { white-space: nowrap; }
+  .intro { padding-top: 28px; }
+  h1 { font-size: clamp(2.75rem, 5.4vw, 4.5rem); line-height: 1; font-weight: 750; letter-spacing: -.028em; }
   .lede {
-    font-family: var(--serif);
-    font-size: 1.34rem;
-    line-height: 1.48;
-    font-weight: 500;
-    letter-spacing: -0.008em;
-    text-wrap: balance;
-    color: var(--ink);
-    margin-bottom: 20px;
+    margin-top: 20px; font-size: clamp(1.4rem, 2.3vw, 1.8rem); line-height: 1.28;
+    font-weight: 450; max-width: 21ch; text-wrap: balance;
   }
+  .intro-body { margin-top: 22px; color: var(--fog); max-width: 46ch; }
+  .status { margin-top: 44px; border-top: 1px solid var(--grid); }
+  .status div {
+    display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 16px;
+    padding: 12px 0; border-bottom: 1px solid var(--grid);
+  }
+  .status dt { color: var(--fog); font-size: .92rem; }
+  .status dd { font-size: .98rem; }
 
-  .prose {
-    display: flex; flex-direction: column; gap: 16px;
-    color: var(--ink-soft);
-    max-width: 63ch;
+  /* ---------- assistant replay console ---------- */
+  .console {
+    background: var(--viewer); border: 1px solid var(--grid); border-radius: 14px;
+    padding: 20px 22px 16px; display: flex; flex-direction: column; gap: 12px;
+    box-shadow: 0 40px 90px -50px rgba(76, 207, 230, .5), inset 0 1px 0 rgba(255, 255, 255, .03);
   }
+  .console h2 { font-size: 1.26rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+  .console-head p { color: var(--fog); font-size: .95rem; margin-top: 4px; }
+  .asked-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .console-ctl { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .step { font-family: var(--mono); font-size: .8rem; color: var(--fog); white-space: nowrap; min-width: 7.4em; text-align: right; }
 
-  /* ---------- case studies ---------- */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip, .filter {
+    font: 500 .92rem/1.25 var(--sans); color: var(--film); background: transparent;
+    border: 1px solid var(--grid-strong); border-radius: 999px; padding: 7px 13px;
+    cursor: pointer; transition: border-color .15s, color .15s, background-color .15s;
+  }
+  .chip:hover, .filter:hover { border-color: var(--cyan); }
+  .chip[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); background: rgba(76, 207, 230, .08); }
 
-  .case { display: flex; flex-direction: column; gap: 18px; }
+  .asked { font-size: .98rem; min-width: 0; }
+  .prompt { color: var(--cyan); font-family: var(--mono); font-weight: 600; margin-right: 10px; }
 
-  .case-head h3 {
-    font-family: var(--serif);
-    font-size: 1.24rem;
-    font-weight: 600;
-    margin: 0 0 4px;
-    letter-spacing: -0.008em;
+  .flow { display: block; width: 100%; max-width: 470px; margin: 0 auto; height: auto; }
+  .flow .node rect { fill: var(--room); stroke: var(--grid-strong); stroke-width: 1; transition: stroke .25s, fill .25s; }
+  .flow .node text { fill: var(--fog); font-family: var(--sans); font-size: 12.5px; font-weight: 600; transition: fill .25s; }
+  .flow .node .sub { font-size: 10.5px; font-weight: 400; }
+  .flow .edge { fill: none; stroke: var(--wire); stroke-width: 1.3; marker-end: url(#m-dim); transition: stroke .25s; }
+  .flow #m-dim polygon { fill: var(--wire); }
+  .flow #m-lit polygon { fill: var(--cyan); }
+  .flow .node.on rect { stroke: var(--cyan); fill: var(--cyan-deep); filter: drop-shadow(0 0 6px rgba(76, 207, 230, .55)); }
+  .flow .node.on text { fill: var(--film); }
+  .flow .edge.on {
+    stroke: var(--cyan); stroke-dasharray: 5 4; marker-end: url(#m-lit);
+    filter: drop-shadow(0 0 3px rgba(76, 207, 230, .6)); animation: signal .9s linear infinite;
   }
-  .case-meta {
-    font-family: var(--mono);
-    font-size: 0.715rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0;
-  }
+  .flow.done .edge.on { animation: none; stroke-dasharray: none; }
+  @keyframes signal { to { stroke-dashoffset: -18; } }
 
-  .case p { color: var(--ink-soft); max-width: 63ch; }
-  .case p + p { margin-top: 14px; }
+  .trace {
+    font-family: var(--mono); font-size: .77rem; line-height: 1.5;
+    background: var(--room); border: 1px solid var(--grid); border-radius: 8px;
+    padding: 10px 12px; min-height: calc(7 * 1.5em + 22px);
+  }
+  .trace li { display: grid; grid-template-columns: 2.9em 9.6em minmax(0, 1fr); gap: 10px; }
+  .trace .t { color: var(--fog); }
+  .trace .who { color: var(--cyan); white-space: nowrap; }
+  .trace .err .msg { color: var(--signal); }
+  .trace .idle { display: block; color: var(--fog); }
+  .trace .new { animation: line-in .25s ease-out; }
+  @keyframes line-in { from { opacity: 0; transform: translateY(3px); } }
 
-  .sub {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 8px;
-  }
+  .answer { border-left: 2px solid var(--caliper); padding: 2px 0 2px 14px; min-height: 9.2em; }
+  .answer p { font-size: .98rem; }
+  .answer p + p { margin-top: 8px; }
+  .answer .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--fog); font-size: .86rem; }
+  .answer .meta b { color: var(--caliper); font-weight: 600; }
+  .answer table { margin-top: 10px; border-collapse: collapse; font-size: .9rem; }
+  .answer th, .answer td { text-align: left; padding: 4px 22px 4px 0; border-bottom: 1px solid var(--grid); }
+  .answer th { color: var(--fog); font-weight: 500; }
+  .answer td.n { font-family: var(--mono); color: var(--caliper); }
+  .answer .empty { color: var(--fog); }
+  .console-foot { font-size: .84rem; color: var(--fog); border-top: 1px solid var(--grid); padding-top: 12px; }
 
-  .outcomes {
-    list-style: none; margin: 0; padding: 0;
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .outcomes li {
-    font-size: 0.94rem;
-    color: var(--ink-soft);
-    padding-left: 18px;
-    position: relative;
-    max-width: 62ch;
-  }
-  .outcomes li::before {
-    content: "";
-    position: absolute; left: 0; top: 0.62em;
-    width: 7px; height: 1px;
-    background: var(--accent);
-  }
-  .outcomes b {
-    font-weight: 600; color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-  .outcomes code { font-family: var(--mono); font-size: 0.85em; color: var(--ink); }
+  /* ---------- sections ---------- */
+  .band { padding-top: 104px; }
+  .band h2 { font-size: clamp(1.8rem, 3vw, 2.3rem); font-weight: 750; letter-spacing: -.022em; line-height: 1.15; }
+  .section-intro { color: var(--fog); margin-top: 10px; max-width: 62ch; text-wrap: pretty; }
 
-  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
-  .stack span {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--ink-soft);
-    background: var(--accent-soft);
-    padding: 3px 8px;
-    border-radius: 2px;
+  /* ---------- measured outcomes ---------- */
+  .readouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 56px; margin-top: 44px; }
+  .readout .value {
+    font-family: var(--mono); font-weight: 600; font-size: clamp(2.6rem, 4.4vw, 3.6rem);
+    line-height: 1; color: var(--caliper); letter-spacing: -.02em;
+    text-shadow: 0 0 26px rgba(242, 193, 78, .25); font-variant-numeric: tabular-nums;
   }
+  .readout .unit { font-size: .5em; margin-left: 6px; letter-spacing: 0; }
+  .caliper {
+    display: block; position: relative; height: 9px; max-width: 220px; margin: 16px 0 14px;
+    border-left: 1px solid var(--caliper); border-right: 1px solid var(--caliper); transform-origin: left center;
+  }
+  .caliper::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 1px; background: var(--caliper); }
+  .readouts.armed .caliper { transform: scaleX(0); }
+  .readouts.armed.run .caliper { transform: scaleX(1); transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+  .readout .what { font-size: 1.06rem; }
+  .readout .where { color: var(--fog); font-size: .9rem; margin-top: 4px; }
 
-  /* ---------- figure / diagram ---------- */
+  /* ---------- work list ---------- */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+  .filter[aria-pressed="true"] { border-color: var(--caliper); color: var(--caliper); background: rgba(242, 193, 78, .08); }
+  .filter-status { color: var(--fog); font-size: .9rem; margin-top: 16px; }
+  .worklist { margin-top: 14px; border-top: 1px solid var(--grid); }
+  .row { border-bottom: 1px solid var(--grid); }
+  .row-h { font: inherit; }
+  .row-head {
+    display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 10.5rem 22px; gap: 22px;
+    align-items: baseline; width: 100%; padding: 24px 6px 24px 0;
+    background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  }
+  .row-years { color: var(--fog); font-variant-numeric: tabular-nums; }
+  .row-title { display: block; font-size: 1.32rem; font-weight: 700; letter-spacing: -.012em; line-height: 1.25; transition: color .15s; }
+  .row-head:hover .row-title { color: var(--cyan); }
+  .row-pitch { display: block; color: var(--fog); margin-top: 4px; }
+  .row-kind { color: var(--fog); font-size: .92rem; }
+  .row-chev {
+    width: 11px; height: 11px; align-self: center; justify-self: end;
+    border-right: 1.5px solid var(--fog); border-bottom: 1.5px solid var(--fog);
+    transform: rotate(45deg); transition: transform .2s;
+  }
+  .row-head[aria-expanded="true"] .row-chev { transform: rotate(225deg); }
+  .row-panel { padding: 0 0 40px calc(6.5rem + 22px); }
+  .row-panel.opening { animation: panel-in .22s ease-out; }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(-4px); } }
+  .row-panel > * + * { margin-top: 16px; }
+  .row-panel p { max-width: 66ch; }
+  .row-panel h4 { font-size: 1.02rem; font-weight: 700; margin-top: 30px; }
+  .points li { position: relative; padding-left: 20px; max-width: 66ch; }
+  .points li + li { margin-top: 10px; }
+  .points li::before { content: ""; position: absolute; left: 0; top: .78em; width: 9px; height: 1px; background: var(--cyan); }
+  .n { font-family: var(--mono); font-weight: 600; color: var(--caliper); }
+  .built { color: var(--fog); font-size: .95rem; }
 
-  figure {
-    margin: 0;
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    background: var(--surface);
-    padding: 22px 20px 16px;
-    overflow-x: auto;
+  .loop {
+    background: var(--viewer); border: 1px solid var(--grid); border-radius: 12px;
+    padding: 18px 18px 14px; overflow-x: auto; max-width: 820px;
   }
-  .diagram {
-    display: block;
-    width: 100%;
-    min-width: 560px;
-    height: auto;
-  }
-  figcaption {
-    font-size: 0.845rem;
-    color: var(--muted);
-    margin-top: 16px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line-soft);
-    max-width: 68ch;
-  }
+  .loop svg { display: block; width: 100%; min-width: 600px; height: auto; }
+  .loop figcaption { color: var(--fog); font-size: .9rem; margin-top: 12px; max-width: 70ch; }
+  .loop .d-node { fill: var(--room); stroke: var(--grid-strong); stroke-width: 1; }
+  .loop .d-gate { fill: rgba(242, 193, 78, .08); stroke: var(--caliper); stroke-width: 1; }
+  .loop .d-store { fill: none; stroke: var(--fog); stroke-width: 1; stroke-dasharray: 4 3; }
+  .loop .d-edge { fill: none; stroke: var(--wire); stroke-width: 1.2; marker-end: url(#m-loop); }
+  .loop #m-loop polygon { fill: var(--wire); }
+  .loop .d-title { fill: var(--film); font-family: var(--sans); font-size: 12.5px; font-weight: 600; }
+  .loop .d-sub { fill: var(--fog); font-family: var(--sans); font-size: 10.5px; }
+  .loop .d-label { fill: var(--fog); font-family: var(--mono); font-size: 10px; }
+  .loop .d-lane { fill: var(--fog); font-family: var(--sans); font-size: 11.5px; font-weight: 600; }
 
-  .d-node      { fill: var(--surface); stroke: var(--line); stroke-width: 1.1; }
-  .d-node-mcp  { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.1; }
-  .d-node-data { fill: none; stroke: var(--edge); stroke-width: 1; stroke-dasharray: 4 3; }
-  .d-edge      { stroke: var(--edge); stroke-width: 1.2; fill: none; }
-  .d-arrow     { fill: var(--edge); }
-  .d-title     { fill: var(--ink); font-family: var(--sans); font-size: 12.5px; font-weight: 600; }
-  .d-sub       { fill: var(--muted); font-family: var(--mono); font-size: 10px; }
-  .d-edge-label{ fill: var(--muted); font-family: var(--mono); font-size: 9.5px; }
-  .d-entry     { fill: var(--ink-soft); font-family: var(--mono); font-size: 10.5px; }
+  /* ---------- career scrubber ---------- */
+  .timeline { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 44px; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 1px; background: var(--grid-strong); }
+  .t-tab { position: relative; display: block; padding: 36px 12px 6px 0; color: var(--fog); text-decoration: none; border-radius: 6px; }
+  .t-tab::before {
+    content: ""; position: absolute; left: 0; top: 9px; width: 13px; height: 13px; border-radius: 50%;
+    background: var(--room); border: 2px solid var(--wire);
+    transition: background-color .15s, border-color .15s, box-shadow .15s;
+  }
+  .t-tab:hover::before { border-color: var(--cyan); }
+  .t-year { display: block; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .t-label { display: block; color: var(--film); font-weight: 600; font-size: .98rem; line-height: 1.3; margin-top: 2px; }
+  .t-tab[aria-selected="true"]::before {
+    background: var(--caliper); border-color: var(--caliper);
+    box-shadow: 0 0 0 4px rgba(242, 193, 78, .18), 0 0 16px rgba(242, 193, 78, .5);
+  }
+  .t-tab[aria-selected="true"] .t-label { color: var(--caliper); }
+  .t-panels { margin-top: 26px; }
+  .t-panel { background: var(--viewer); border: 1px solid var(--grid); border-radius: 12px; padding: 26px 28px; max-width: 840px; }
+  .t-panel + .t-panel { margin-top: 16px; }
+  .t-panel h3 { font-size: 1.36rem; font-weight: 700; letter-spacing: -.01em; }
+  .t-meta { color: var(--fog); margin-top: 4px; }
+  .t-panel .points { margin-top: 16px; }
 
-  /* ---------- compact lists ---------- */
+  /* ---------- toolkit ---------- */
+  .kits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; margin-top: 40px; }
+  .kits h3 { font-size: 1.04rem; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid var(--grid); }
+  .kits ul { margin-top: 8px; }
+  .kits li { color: var(--fog); padding: 5px 0; }
 
-  .shipped { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .shipped li {
-    padding: 16px 0;
-    border-top: 1px solid var(--line-soft);
-    display: grid;
-    grid-template-columns: 190px minmax(0, 1fr);
-    gap: 6px 20px;
-    align-items: baseline;
-  }
-  .shipped li:first-child { border-top: 0; padding-top: 0; }
-  .shipped h4 {
-    font-family: var(--serif);
-    font-size: 1.02rem;
-    font-weight: 600;
-    margin: 0;
-  }
-  .shipped p { font-size: 0.92rem; color: var(--ink-soft); max-width: 56ch; }
+  /* ---------- contact ---------- */
+  .contact-box { background: var(--viewer); border: 1px solid var(--grid); border-radius: 16px; padding: 48px; }
+  .contact-box p { color: var(--fog); margin-top: 14px; max-width: 56ch; }
+  .contact-box .contact-plain { font-family: var(--mono); font-size: .92rem; color: var(--film); margin-top: 22px; }
 
-  .roles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .roles li {
-    display: grid;
-    grid-template-columns: 140px minmax(0, 1fr);
-    gap: 20px;
-    align-items: baseline;
-    padding: 11px 0;
-    border-top: 1px solid var(--line-soft);
-  }
-  .roles li:first-child { border-top: 0; }
-  .roles .when {
-    font-family: var(--mono);
-    font-size: 0.735rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-  }
-  .roles .what { font-size: 0.95rem; }
-  .roles .what b { font-weight: 600; color: var(--ink); }
-  .roles .what span { color: var(--muted); }
-
-  /* ---------- research ---------- */
-
-  .paper { border-left: 2px solid var(--accent); padding-left: 18px; }
-  .paper .venue {
-    font-family: var(--mono);
-    font-size: 0.715rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0 0 10px;
-  }
-  .paper .citation {
-    font-family: var(--serif);
-    font-size: 1.04rem;
-    line-height: 1.5;
-    margin: 0 0 10px;
-    max-width: 58ch;
-  }
-  .paper .gloss { font-size: 0.94rem; color: var(--ink-soft); max-width: 60ch; margin: 0; }
-
-  /* ---------- education + contact ---------- */
-
-  .degree { margin-bottom: 22px; }
-  .degree:last-child { margin-bottom: 0; }
-  .degree .when {
-    font-family: var(--mono);
-    font-size: 0.735rem;
-    color: var(--muted);
-    display: block;
-    margin-bottom: 4px;
-  }
-  .degree h3 {
-    font-family: var(--serif);
-    font-size: 1.05rem;
-    font-weight: 600;
-    margin: 0 0 2px;
-  }
-  .degree .org { font-size: 0.87rem; color: var(--muted); margin: 0 0 4px; }
-  .degree .detail { font-size: 0.9rem; color: var(--ink-soft); margin: 0; }
-
-  .contact-list {
-    display: grid;
-    grid-template-columns: 130px minmax(0, 1fr);
-    gap: 12px 20px;
-    align-items: baseline;
-    margin: 0;
-  }
-  .contact-list dt {
-    font-family: var(--mono);
-    font-size: 0.715rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .contact-list dd { margin: 0; font-size: 0.95rem; }
-  .contact-list .note { font-size: 0.82rem; color: var(--muted); display: block; }
-
-  footer {
-    margin-top: 22px;
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
-    font-family: var(--mono);
-    font-size: 0.71rem;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-  }
+  .footer { margin-top: 72px; padding-top: 22px; padding-bottom: 44px; border-top: 1px solid var(--grid); color: var(--fog); font-size: .9rem; }
 
   /* ---------- responsive ---------- */
-
-  @media (max-width: 900px) {
-    .page {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-      padding: 0 24px 72px;
-    }
-    .rail { position: static; padding: 56px 0 0; gap: 22px; }
-    .rail-nav { display: none; }
-    .content { padding-top: 48px; gap: 56px; max-width: none; }
-    .name { font-size: 1.75rem; }
-    .role { max-width: 46ch; }
-    .shipped li, .roles li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    figure { padding: 16px 14px 12px; }
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 44px; }
+    .intro { padding-top: 0; }
+    .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .topbar nav { display: none; }
   }
-
-  @media (max-width: 560px) {
-    body { font-size: 15.5px; }
-    .contact-list { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    .contact-list dt { padding-top: 10px; }
-    .lede { font-size: 1.18rem; }
+  @media (max-width: 720px) {
+    body { font-size: 1rem; }
+    .wrap { padding: 0 20px; }
+    .band { padding-top: 80px; }
+    .console { padding: 18px 16px 16px; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+    .chip { flex: 0 0 auto; scroll-snap-align: start; }
+    .asked-row { flex-wrap: wrap; }
+    .console-ctl { width: 100%; justify-content: space-between; }
+    .step { min-width: 0; text-align: left; }
+    .flow .node text { font-size: 14px; }
+    .flow .node .sub { font-size: 11.5px; }
+    .trace li { display: block; }
+    .trace .t, .trace .who { margin-right: 8px; }
+    .readouts { gap: 36px 20px; }
+    .row-head { grid-template-columns: minmax(0, 1fr) 18px; gap: 6px 12px; padding: 20px 0; }
+    .row-years { grid-column: 1; grid-row: 1; font-size: .9rem; }
+    .row-main { grid-column: 1; grid-row: 2; }
+    .row-kind { display: none; }
+    .row-chev { grid-column: 2; grid-row: 1 / span 2; }
+    .row-panel { padding-left: 0; }
+    .timeline { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .timeline::before { right: auto; width: calc(7 * 9.5rem); }
+    .t-tab { flex: 0 0 9.5rem; scroll-snap-align: start; }
+    .t-panel { padding: 22px 20px; }
+    .kits { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .contact-box { padding: 30px 22px; }
+    .status div { grid-template-columns: 5.2rem minmax(0, 1fr); }
   }
-
   @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
   }
-
-  html { scroll-behavior: smooth; }
+  @media print {
+    :root {
+      --room: #fff; --viewer: #fff; --grid: #d5dbe0; --grid-strong: #b9c2ca; --wire: #8a97a3;
+      --film: #111; --fog: #444; --cyan: #0b5f73; --cyan-deep: #e6f3f6; --caliper: #7a5200;
+    }
+    body { font-size: 10.5pt; }
+    .topbar, .skip, .console, .filters, .filter-status, .row-chev, .actions { display: none !important; }
+    .row-panel[hidden], .t-panel[hidden] { display: block !important; }
+    .hero { display: block; padding: 0; }
+    .band { padding-top: 28px; }
+    .readout .value { text-shadow: none; }
+    .readouts.armed .caliper { transform: none; }
+    a { color: inherit; }
+  }
 </style>
+</head>
+<body>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="page">
-
-  <header class="rail">
-    <div>
-      <h1 class="name">Raghav Bharadwaj</h1>
-      <p class="role">I build agentic AI systems that hold up outside the demo.</p>
-    </div>
-
-    <p class="status">
-      <strong>Bengaluru, India</strong><br>
-      → <strong>London, UK</strong> from Sep 2026<br>
-      MSc AI and Medical Imaging, UCL
-    </p>
-
-    <nav class="rail-nav" aria-label="Sections">
-      <ol>
-        <li><a href="#about">About</a></li>
-        <li><a href="#assistant">Multi-agent assistant</a></li>
-        <li><a href="#structuring">Data structuring</a></li>
-        <li><a href="#shipped">Also shipped</a></li>
-        <li><a href="#research">Research</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#toolkit">Toolkit</a></li>
-        <li><a href="#education">Education</a></li>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">Raghav Bharadwaj</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#career">Career</a></li>
         <li><a href="#contact">Contact</a></li>
-      </ol>
+      </ul>
     </nav>
+    <a class="btn btn-primary btn-small" href="mailto:raghhavbharadwaj@gmail.com">Email me</a>
+  </div>
+</header>
 
-    <div class="rail-contact">
-      <a href="mailto:raghhavbharadwaj@gmail.com">raghhavbharadwaj@gmail.com</a>
-      <a href="https://www.linkedin.com/in/raghav-bharadwaj-204995192" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </header>
+<main id="main">
 
-  <main class="content" id="main">
-
-    <section id="about">
-      <h2 class="eyebrow">About</h2>
-      <div class="prose">
-        <p class="lede">Four years of shipping production AI taught me what separates a system that demos well from one people actually use. I'm pointing that at healthcare next.</p>
-        <p>Most of my work has been agentic: supervisors that route a question to the right sub-agent, retrieval over enterprise corpora that were never built to be retrieved from, and the service, deployment and load-testing layer underneath that decides whether any of it survives real traffic. The model has rarely been the hard part.</p>
-        <p>From September 2026 I'm at UCL for an MSc in AI and Medical Imaging. I want to understand how to work with imaging datasets properly and build models that are genuinely useful for disease detection — the same engineering discipline, aimed at a harder domain.</p>
+  <div class="wrap hero" id="top">
+    <div class="intro">
+      <h1>Raghav Bharadwaj</h1>
+      <p class="lede">I build agentic AI systems that hold up outside the demo.</p>
+      <p class="intro-body">Four years shipping production AI for enterprise clients at Tiger Analytics: multi-agent assistants, retrieval over company data, and the services that keep them running. Now studying AI and Medical Imaging at UCL.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:raghhavbharadwaj@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/raghav-bharadwaj-204995192" target="_blank" rel="noopener">LinkedIn</a>
       </div>
-    </section>
-
-    <section id="assistant">
-      <h2 class="eyebrow">Case study — current work</h2>
-      <div class="case">
-
-        <div class="case-head">
-          <h3>Multi-agent enterprise assistant</h3>
-          <p class="case-meta">In progress · 2026 · Architecture &amp; implementation</p>
-        </div>
-
-        <p>Three separate questions arrive at an internal help desk in the same sentence: <em>what does the policy document say</em>, <em>has anyone hit this error before</em>, and <em>what do the numbers actually show</em>. Each needs a different retrieval strategy, and a single RAG pipeline over one index answers all three badly.</p>
-
-        <p>So the assistant routes instead of retrieving. A supervisor classifies intent and hands the question to a sub-agent; every sub-agent reaches its data through an MCP server rather than through embedded client code. That boundary is the design decision the whole thing rests on — tools stay swappable, and a new data source becomes a new MCP server rather than a change to agent logic.</p>
-
-        <figure>
-          <svg class="diagram" viewBox="0 0 760 400" role="img"
-               aria-label="A user question enters a supervisor, which routes on intent to one of two sub-agents. The Knowledge Agent calls the Knowledge Assistant MCP and the Support Assistant MCP; the Data Discovery Agent calls the Databricks Genie MCP. Each MCP server reads from its own store: a SharePoint vector index, a resolved-ticket index in Mosaic AI, and governed tables in Unity Catalog.">
-            <defs>
-              <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-                <polygon class="d-arrow" points="0,1 8,4 0,7"></polygon>
-              </marker>
-            </defs>
-
-            <text class="d-entry" x="425" y="14" text-anchor="middle">user question</text>
-            <line class="d-edge" x1="425" y1="22" x2="425" y2="44" marker-end="url(#ar)"></line>
-
-            <rect class="d-node" x="325" y="48" width="200" height="46" rx="3"></rect>
-            <text class="d-title" x="425" y="68" text-anchor="middle">Supervisor</text>
-            <text class="d-sub" x="425" y="83" text-anchor="middle">classifies · routes</text>
-
-            <polyline class="d-edge" points="425,94 425,118 235,118 235,138" marker-end="url(#ar)"></polyline>
-            <polyline class="d-edge" points="425,118 615,118 615,138" marker-end="url(#ar)"></polyline>
-            <text class="d-edge-label" x="228" y="133" text-anchor="end">knowledge intent</text>
-            <text class="d-edge-label" x="622" y="133" text-anchor="start">data intent</text>
-
-            <rect class="d-node" x="125" y="142" width="220" height="46" rx="3"></rect>
-            <text class="d-title" x="235" y="162" text-anchor="middle">Knowledge Agent</text>
-            <text class="d-sub" x="235" y="177" text-anchor="middle">documents + tickets</text>
-
-            <rect class="d-node" x="505" y="142" width="220" height="46" rx="3"></rect>
-            <text class="d-title" x="615" y="162" text-anchor="middle">Data Discovery Agent</text>
-            <text class="d-sub" x="615" y="177" text-anchor="middle">tabular questions</text>
-
-            <polyline class="d-edge" points="235,188 235,212 125,212 125,232" marker-end="url(#ar)"></polyline>
-            <polyline class="d-edge" points="235,212 345,212 345,232" marker-end="url(#ar)"></polyline>
-            <line class="d-edge" x1="615" y1="188" x2="615" y2="232" marker-end="url(#ar)"></line>
-            <text class="d-edge-label" x="118" y="227" text-anchor="end">docs</text>
-            <text class="d-edge-label" x="352" y="227" text-anchor="start">tickets</text>
-            <text class="d-edge-label" x="622" y="212" text-anchor="start">tables</text>
-
-            <rect class="d-node-mcp" x="30" y="236" width="190" height="46" rx="3"></rect>
-            <text class="d-title" x="125" y="256" text-anchor="middle">Knowledge Asst. MCP</text>
-            <text class="d-sub" x="125" y="271" text-anchor="middle">MCP server</text>
-
-            <rect class="d-node-mcp" x="250" y="236" width="190" height="46" rx="3"></rect>
-            <text class="d-title" x="345" y="256" text-anchor="middle">Support Asst. MCP</text>
-            <text class="d-sub" x="345" y="271" text-anchor="middle">MCP server</text>
-
-            <rect class="d-node-mcp" x="520" y="236" width="190" height="46" rx="3"></rect>
-            <text class="d-title" x="615" y="256" text-anchor="middle">Databricks Genie MCP</text>
-            <text class="d-sub" x="615" y="271" text-anchor="middle">MCP server</text>
-
-            <line class="d-edge" x1="125" y1="282" x2="125" y2="326" marker-end="url(#ar)"></line>
-            <line class="d-edge" x1="345" y1="282" x2="345" y2="326" marker-end="url(#ar)"></line>
-            <line class="d-edge" x1="615" y1="282" x2="615" y2="326" marker-end="url(#ar)"></line>
-            <text class="d-edge-label" x="132" y="308" text-anchor="start">vector search</text>
-            <text class="d-edge-label" x="352" y="308" text-anchor="start">vector search</text>
-            <text class="d-edge-label" x="622" y="308" text-anchor="start">generated SQL</text>
-
-            <rect class="d-node-data" x="30" y="330" width="190" height="46" rx="3"></rect>
-            <text class="d-title" x="125" y="350" text-anchor="middle">SharePoint corpus</text>
-            <text class="d-sub" x="125" y="365" text-anchor="middle">vector index</text>
-
-            <rect class="d-node-data" x="250" y="330" width="190" height="46" rx="3"></rect>
-            <text class="d-title" x="345" y="350" text-anchor="middle">Resolved tickets</text>
-            <text class="d-sub" x="345" y="365" text-anchor="middle">Mosaic AI index</text>
-
-            <rect class="d-node-data" x="520" y="330" width="190" height="46" rx="3"></rect>
-            <text class="d-title" x="615" y="350" text-anchor="middle">Unity Catalog</text>
-            <text class="d-sub" x="615" y="365" text-anchor="middle">governed tables</text>
-          </svg>
-          <figcaption>How a question moves through the assistant. The supervisor routes on intent; each sub-agent reaches its data only through an MCP server (filled), and the stores themselves (dashed) sit behind that boundary rather than inside the agents.</figcaption>
-        </figure>
-
-        <div>
-          <p class="sub">What the pieces do</p>
-          <ul class="outcomes">
-            <li><b>Knowledge Agent</b> — answers from written material, calling two MCP servers depending on whether the question is about documented policy or a problem someone has already solved</li>
-            <li><b>Knowledge Assistant MCP</b> — semantic retrieval over a vector database holding a full dump of the company's SharePoint documents</li>
-            <li><b>Support Assistant MCP</b> — retrieval over historically resolved support tickets, pre-processed to pull out root cause, resolution and problem statement, then indexed in Databricks Mosaic AI. Unstructured ticket threads become a searchable body of prior fixes</li>
-            <li><b>Data Discovery Agent</b> — answers quantitative questions against governed tables in Unity Catalog, using the Databricks Genie MCP to turn the question into a query</li>
-          </ul>
-        </div>
-
-        <div class="stack"><span>MCP</span><span>Supervisor routing</span><span>Databricks Mosaic AI</span><span>Genie</span><span>Unity Catalog</span><span>Vector search</span><span>Python</span></div>
-      </div>
-    </section>
-
-    <section id="structuring">
-      <h2 class="eyebrow">Case study — enterprise platform</h2>
-      <div class="case">
-
-        <div class="case-head">
-          <h3>Agentic data structuring platform</h3>
-          <p class="case-meta">CPG client · 2024 — 2026 · Led development</p>
-        </div>
-
-        <p>Enterprise source data arrives inconsistent, deeply nested and undocumented. Mapping it into a usable schema is manual work that scales with the number of sources, and it is the step that quietly sets the pace of every downstream analysis.</p>
-
-        <p>The platform reads the source, proposes a structure, and gives the data modelling team a recommendation to accept or correct — rather than trying to be right unattended. Keeping a human at the decision point is what made it adoptable; the agents do the reading, the modellers keep the judgement.</p>
-
-        <div>
-          <p class="sub">Outcomes</p>
-          <ul class="outcomes">
-            <li>LangGraph architecture with in-memory vector stores cut manual data processing by <b>70%</b></li>
-            <li>Data consistency and accuracy improved <b>50%</b>, shortening stakeholder decision cycles</li>
-            <li>Extended to complex nested <code>.txt</code>, <code>.json</code> and <code>.csv</code> sources, widening coverage across enterprise systems</li>
-            <li>LLM-based recommendations added for modelling decisions on nested structures, with an interactive application so teams act on them in place</li>
-          </ul>
-        </div>
-
-        <div>
-          <p class="sub">Getting it into production</p>
-          <ul class="outcomes">
-            <li><b>11</b> FastAPI microservices carrying the engine into client platforms — versioning, OAuth 2.0, modular design, structured logging and exception handling as defaults</li>
-            <li>Two major releases delivered with high availability; functional and integration testing in Postman, concurrency and throughput validated with JMeter</li>
-            <li>Automated cloud deployment through Azure DevOps CI/CD</li>
-            <li>Client satisfaction up <b>40%</b> on the back of stable delivery</li>
-          </ul>
-        </div>
-
-        <div class="stack"><span>LangGraph</span><span>LangChain</span><span>FastAPI</span><span>OAuth 2.0</span><span>Azure DevOps</span><span>JMeter</span></div>
-      </div>
-    </section>
-
-    <section id="shipped">
-      <h2 class="eyebrow">Also shipped</h2>
-      <ul class="shipped">
-        <li>
-          <h4>LogInsight</h4>
-          <p>Conversational Q&amp;A over log data with a Streamlit dashboard for historical analysis, plus a generative layer that reads error logs and proposes fixes. Active monitoring cut issue resolution time by 50%.</p>
-        </li>
-        <li>
-          <h4>Chat2Data · Chat2Viz</h4>
-          <p>Natural-language querying of data, and generation of interactive Plotly visualisations from the same input. An early pass at the idea that runs through everything since.</p>
-        </li>
-        <li>
-          <h4>FinOps dashboards</h4>
-          <p>EC2 and AWS cost and usage analysis, built so both technical and non-technical stakeholders could act on the same numbers.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section id="research">
-      <h2 class="eyebrow">Research</h2>
-      <div class="paper">
-        <p class="venue">Chemical Engineering Transactions · Vol. 94 · 2022 · Peer-reviewed</p>
-        <p class="citation">Bharadwaj, R., &amp; Chaturvedi, N. D. — <em>Maximizing Profit Using Benders Decomposition in Two-Stage Stochastic Water Distribution Network</em>, 799–804.</p>
-        <p class="gloss">A two-stage stochastic optimisation model for water distribution under uncertainty, compared against a Benders Decomposition formulation. Both reached identical optimal profit; the decomposed model reached it far more efficiently.</p>
-        <p style="margin-top:12px"><a href="https://doi.org/10.3303/CET2294133" target="_blank" rel="noopener">DOI: 10.3303/CET2294133 →</a></p>
-      </div>
-    </section>
-
-    <section id="experience">
-      <h2 class="eyebrow">Experience</h2>
-      <ul class="roles">
-        <li>
-          <span class="when">Jan 2026 —</span>
-          <span class="what"><b>Lead, Data &amp; AI Labs</b><br><span>Tiger Analytics · Bengaluru</span></span>
-        </li>
-        <li>
-          <span class="when">Jul 2024 — Jan 2026</span>
-          <span class="what"><b>Data Engineer</b><br><span>Tiger Analytics · Bengaluru</span></span>
-        </li>
-        <li>
-          <span class="when">Jul 2023 — Jul 2024</span>
-          <span class="what"><b>Senior Software Engineer</b><br><span>Tiger Analytics · Bengaluru</span></span>
-        </li>
-        <li>
-          <span class="when">Jul 2022 — Jul 2023</span>
-          <span class="what"><b>Software Engineer</b><br><span>Tiger Analytics · Bengaluru</span></span>
-        </li>
-      </ul>
-    </section>
-
-    <section id="toolkit">
-      <h2 class="eyebrow">Toolkit</h2>
-      <div class="prose">
-        <p>Python throughout. LangGraph and LangChain for orchestration, MCP for tool boundaries. FastAPI for services, with versioning, OAuth 2.0 and structured logging treated as defaults rather than hardening added later. Retrieval on Pinecone, FAISS and Databricks Mosaic AI; Azure, GCP and Databricks underneath; Azure DevOps for CI/CD.</p>
-        <p>Postman and JMeter get their own sentence, because a service that has not been load-tested is not finished.</p>
-      </div>
-    </section>
-
-    <section id="education">
-      <h2 class="eyebrow">Education</h2>
-
-      <div class="degree">
-        <span class="when">From Sep 2026</span>
-        <h3>MSc, Artificial Intelligence and Medical Imaging</h3>
-        <p class="org">University College London · London, UK</p>
-      </div>
-
-      <div class="degree">
-        <span class="when">2018 — 2022</span>
-        <h3>B.Tech, Chemical Engineering</h3>
-        <p class="org">Indian Institute of Technology Patna</p>
-        <p class="detail">CPI 7.93 / 10 · Degree conferred December 2022 · Final-year research led to the publication above</p>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2 class="eyebrow">Contact</h2>
-      <dl class="contact-list">
-        <dt>Email</dt>
-        <dd><a href="mailto:raghhavbharadwaj@gmail.com">raghhavbharadwaj@gmail.com</a></dd>
-
-        <dt>LinkedIn</dt>
-        <dd><a href="https://www.linkedin.com/in/raghav-bharadwaj-204995192" target="_blank" rel="noopener">raghhav-bharadwaj</a></dd>
-
-        <dt>Based in</dt>
-        <dd>Bengaluru, India — relocating to London, UK in September 2026</dd>
-
-        <!-- DEPLOY NOTE: to serve the CV directly, drop your PDF beside this file as cv.pdf
-             and replace the two lines below with:
-             <a href="cv.pdf" target="_blank" rel="noopener">Download CV (PDF)</a> -->
-        <dt>CV</dt>
-        <dd>
-          <a href="mailto:raghhavbharadwaj@gmail.com?subject=CV%20request">Available on request</a>
-          <span class="note">Happy to send a PDF — just ask.</span>
-        </dd>
+      <dl class="status">
+        <div><dt>Now</dt><dd>MSc AI and Medical Imaging, UCL, 2026–27</dd></div>
+        <div><dt>Before</dt><dd>Four years at Tiger Analytics, most recently Lead, Data &amp; AI Labs</dd></div>
+        <div><dt>Open to</dt><dd>AI/ML roles in London: full-time, internship or <span class="nw">fixed-term</span></dd></div>
       </dl>
+    </div>
 
-      <footer>Open to AI / ML engineering roles in London from September 2026.</footer>
+    <section class="console" id="demo" aria-labelledby="demo-title">
+      <div class="console-head">
+        <h2 id="demo-title">Here’s the demo anyway</h2>
+        <p>A scripted replay of my multi-agent assistant. Pick a question.</p>
+      </div>
+
+      <div class="chips" role="group" aria-label="Sample questions">
+        <button type="button" class="chip" data-scenario="failed" aria-pressed="false">Why did last night’s load fail?</button>
+        <button type="button" class="chip" data-scenario="known" aria-pressed="false">Seen this error before?</button>
+        <button type="button" class="chip" data-scenario="novel" aria-pressed="false">A brand-new error</button>
+        <button type="button" class="chip" data-scenario="data" aria-pressed="false">What does the data show?</button>
+      </div>
+
+      <div class="asked-row">
+        <p class="asked"><span class="sr-only">Question: </span><span class="prompt" aria-hidden="true">›</span><span id="asked-text">Pick one above.</span></p>
+        <div class="console-ctl">
+          <span class="step" id="step" aria-hidden="true">Ready</span>
+          <button class="btn btn-quiet" id="replay" type="button" disabled>Replay</button>
+        </div>
+      </div>
+
+      <svg class="flow" viewBox="0 0 440 216" role="img" aria-labelledby="flow-title">
+        <title id="flow-title">Route map: a supervisor, three specialist agents, one MCP gateway and four services</title>
+        <defs>
+          <marker id="m-dim" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0,1 8,4 0,7"></polygon></marker>
+          <marker id="m-lit" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0,1 8,4 0,7"></polygon></marker>
+        </defs>
+        <path class="edge" id="e-sup-know" d="M220 36 V52 H76 V66"></path>
+        <path class="edge" id="e-sup-data" d="M220 36 V66"></path>
+        <path class="edge" id="e-sup-fail" d="M220 36 V52 H364 V66"></path>
+        <path class="edge" id="e-know-gw" d="M76 100 V120"></path>
+        <path class="edge" id="e-data-gw" d="M220 100 V120"></path>
+        <path class="edge" id="e-fail-gw" d="M364 100 V120"></path>
+        <path class="edge" id="e-gw-docs" d="M61 160 V178"></path>
+        <path class="edge" id="e-gw-kb" d="M167 160 V178"></path>
+        <path class="edge" id="e-gw-genie" d="M273 160 V178"></path>
+        <path class="edge" id="e-gw-evid" d="M379 160 V178"></path>
+
+        <g class="node" id="n-sup"><rect x="160" y="4" width="120" height="32" rx="6"></rect><text x="220" y="25" text-anchor="middle">Supervisor</text></g>
+        <g class="node" id="n-know"><rect x="12" y="68" width="128" height="32" rx="6"></rect><text x="76" y="89" text-anchor="middle">Knowledge agent</text></g>
+        <g class="node" id="n-data"><rect x="156" y="68" width="128" height="32" rx="6"></rect><text x="220" y="89" text-anchor="middle">Data agent</text></g>
+        <g class="node" id="n-fail"><rect x="300" y="68" width="128" height="32" rx="6"></rect><text x="364" y="89" text-anchor="middle">Failure agent</text></g>
+        <g class="node" id="n-gw"><rect x="12" y="122" width="416" height="38" rx="6"></rect><text x="220" y="138" text-anchor="middle">MCP gateway</text><text class="sub" x="220" y="153" text-anchor="middle">the only way into company systems</text></g>
+        <g class="node" id="n-docs"><rect x="12" y="180" width="98" height="32" rx="6"></rect><text x="61" y="201" text-anchor="middle">Docs</text></g>
+        <g class="node" id="n-kb"><rect x="118" y="180" width="98" height="32" rx="6"></rect><text x="167" y="201" text-anchor="middle">Support KB</text></g>
+        <g class="node" id="n-genie"><rect x="224" y="180" width="98" height="32" rx="6"></rect><text x="273" y="201" text-anchor="middle">Genie data</text></g>
+        <g class="node" id="n-evid"><rect x="330" y="180" width="98" height="32" rx="6"></rect><text x="379" y="201" text-anchor="middle">Evidence</text></g>
+      </svg>
+
+      <ol class="trace" id="trace" aria-label="Trace of the replay">
+        <li class="idle">Pick a question to start a replay.</li>
+      </ol>
+
+      <div class="answer" id="answer" aria-live="off">
+        <p class="empty">The answer appears here.</p>
+      </div>
+
+      <p class="console-foot">Replay with made-up data. No model or company system is called.</p>
+      <noscript><p class="console-foot">The replay needs JavaScript. In short: a supervisor routes each question to a specialist agent, and every agent reaches company systems only through one MCP gateway.</p></noscript>
     </section>
+  </div>
 
-  </main>
-</div>
+  <section class="wrap band" id="impact" aria-labelledby="impact-title">
+    <h2 id="impact-title">Measured outcomes</h2>
+    <p class="section-intro">Results from production client work at Tiger Analytics.</p>
+    <ul class="readouts">
+      <li class="readout">
+        <p class="value"><span class="num" data-to="70" aria-hidden="true">70</span><span class="unit" aria-hidden="true">%</span><span class="sr-only">70%</span></p>
+        <span class="caliper" aria-hidden="true"></span>
+        <p class="what">less manual data processing</p>
+        <p class="where">Agentic data structuring platform</p>
+      </li>
+      <li class="readout">
+        <p class="value"><span class="num" data-to="11" aria-hidden="true">11</span><span class="sr-only">11</span></p>
+        <span class="caliper" aria-hidden="true"></span>
+        <p class="what">production FastAPI microservices</p>
+        <p class="where">Agentic data structuring platform</p>
+      </li>
+      <li class="readout">
+        <p class="value"><span class="num" data-to="50" aria-hidden="true">50</span><span class="unit" aria-hidden="true">%</span><span class="sr-only">50%</span></p>
+        <span class="caliper" aria-hidden="true"></span>
+        <p class="what">faster incident resolution</p>
+        <p class="where">LogInsight log monitoring</p>
+      </li>
+      <li class="readout">
+        <p class="value"><span class="num" data-to="50" aria-hidden="true">50</span><span class="unit" aria-hidden="true">%</span><span class="sr-only">50%</span></p>
+        <span class="caliper" aria-hidden="true"></span>
+        <p class="what">better data consistency and accuracy</p>
+        <p class="where">Agentic data structuring platform</p>
+      </li>
+      <li class="readout">
+        <p class="value"><span class="num" data-to="40" aria-hidden="true">40</span><span class="unit" aria-hidden="true">%</span><span class="sr-only">40%</span></p>
+        <span class="caliper" aria-hidden="true"></span>
+        <p class="what">higher client satisfaction</p>
+        <p class="where">Agentic data structuring platform</p>
+      </li>
+      <li class="readout">
+        <p class="value"><span class="num" data-to="4" aria-hidden="true">4</span><span class="unit" aria-hidden="true">years</span><span class="sr-only">4 years</span></p>
+        <span class="caliper" aria-hidden="true"></span>
+        <p class="what">shipping production AI</p>
+        <p class="where">Tiger Analytics, 2022–26</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap band" id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+    <p class="section-intro">Six projects, newest first. Filter by the kind of work you’re hiring for, and open any row for the details.</p>
+
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="filter" data-filter="agentic" aria-pressed="false">Agentic AI</button>
+      <button type="button" class="filter" data-filter="retrieval" aria-pressed="false">Retrieval and search</button>
+      <button type="button" class="filter" data-filter="data" aria-pressed="false">Data platforms</button>
+      <button type="button" class="filter" data-filter="production" aria-pressed="false">Production engineering</button>
+      <button type="button" class="filter" data-filter="research" aria-pressed="false">Research</button>
+    </div>
+    <p class="filter-status" id="filter-status" aria-live="polite">Showing all 6 projects</p>
+
+    <ul class="worklist">
+
+      <li class="row" data-tags="agentic retrieval production">
+        <h3 class="row-h">
+          <button type="button" class="row-head" aria-expanded="true" aria-controls="p-assistant">
+            <span class="row-years">2026</span>
+            <span class="row-main"><span class="row-title">Multi-agent enterprise assistant</span><span class="row-pitch">One chat window, four kinds of question, one gateway into company systems.</span></span>
+            <span class="row-kind">Agentic system</span>
+            <span class="row-chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="row-panel" id="p-assistant">
+          <p>People on an enterprise data platform asked four kinds of question in one chat window: what the documentation says, whether anyone has hit this error before, what the data shows, and why last night’s load failed. Each needs different retrieval and different system access, so a single RAG pipeline over one index answered all four badly.</p>
+          <p>The assistant separates reasoning from system access. A LangGraph supervisor owns the conversation and hands each question to a specialist agent, and every agent reaches company systems through one MCP gateway, never directly.</p>
+          <h4>Decisions that made it work</h4>
+          <ul class="points">
+            <li><b>One gateway into company systems.</b> Service tokens, timeouts, retries and correlation IDs live in one place, back ends stay plain REST services, and a new capability is just a new tool.</li>
+            <li><b>Knowledge enters only after review.</b> A vision model and an LLM draft each record from a resolved ticket, and an engineer approves it before it is indexed.</li>
+            <li><b>Confidence decides what’s shown.</b> Hybrid search, then an LLM rerank that states its confidence. Low confidence cites nothing and offers a pre-filled ticket instead of a near-miss.</li>
+            <li><b>Failure analysis is read-only.</b> Run records come through a separate evidence service, so the worst a bug can do is give a wrong answer, never change a production system.</li>
+          </ul>
+          <figure class="loop">
+            <svg viewBox="0 0 760 292" role="img" aria-labelledby="loop-title">
+              <title id="loop-title">Support loop. Write path: a resolved ticket is cleaned, its screenshots are described by a vision model, an LLM extracts the problem, cause, fix and a confidence score, and an engineer approves the draft before it is indexed. Read path: a question goes through hybrid search, an LLM rerank that states its confidence, and a confidence gate that shows one source for high confidence, two for medium and none for low.</title>
+              <defs>
+                <marker id="m-loop" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0,1 8,4 0,7"></polygon></marker>
+              </defs>
+              <text class="d-lane" x="20" y="14">Write path: how knowledge gets in</text>
+              <rect class="d-node" x="20" y="24" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="84" y="42" text-anchor="middle">Resolved ticket</text>
+              <text class="d-sub" x="84" y="57" text-anchor="middle">email thread</text>
+              <text class="d-sub" x="84" y="70" text-anchor="middle">and screenshots</text>
+              <rect class="d-node" x="168" y="24" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="232" y="42" text-anchor="middle">Clean thread</text>
+              <text class="d-sub" x="232" y="57" text-anchor="middle">strip quoted history</text>
+              <text class="d-sub" x="232" y="70" text-anchor="middle">and signatures</text>
+              <rect class="d-node" x="316" y="24" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="380" y="42" text-anchor="middle">Read images</text>
+              <text class="d-sub" x="380" y="57" text-anchor="middle">vision model</text>
+              <text class="d-sub" x="380" y="70" text-anchor="middle">describes errors</text>
+              <rect class="d-node" x="464" y="24" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="528" y="42" text-anchor="middle">Extract fields</text>
+              <text class="d-sub" x="528" y="57" text-anchor="middle">problem, cause, fix</text>
+              <text class="d-sub" x="528" y="70" text-anchor="middle">and confidence</text>
+              <rect class="d-node" x="612" y="24" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="676" y="42" text-anchor="middle">Engineer review</text>
+              <text class="d-sub" x="676" y="57" text-anchor="middle">approves the draft</text>
+              <text class="d-sub" x="676" y="70" text-anchor="middle">before it is saved</text>
+              <line class="d-edge" x1="149" y1="51" x2="165" y2="51"></line>
+              <line class="d-edge" x1="297" y1="51" x2="313" y2="51"></line>
+              <line class="d-edge" x1="445" y1="51" x2="461" y2="51"></line>
+              <line class="d-edge" x1="593" y1="51" x2="609" y2="51"></line>
+              <polyline class="d-edge" points="676,78 676,129 514,129"></polyline>
+              <text class="d-label" x="683" y="106">indexed</text>
+              <rect class="d-store" x="250" y="106" width="260" height="46" rx="4"></rect>
+              <text class="d-title" x="380" y="126" text-anchor="middle">Support knowledge base</text>
+              <text class="d-sub" x="380" y="141" text-anchor="middle">vector index of reviewed records only</text>
+              <polyline class="d-edge" points="380,152 380,180 270,180 270,202"></polyline>
+              <text class="d-label" x="277" y="196">searched</text>
+              <text class="d-lane" x="20" y="196">Read path: how a question finds it</text>
+              <rect class="d-node" x="20" y="206" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="84" y="224" text-anchor="middle">Question</text>
+              <text class="d-sub" x="84" y="239" text-anchor="middle">exact error string</text>
+              <text class="d-sub" x="84" y="252" text-anchor="middle">or a symptom</text>
+              <rect class="d-node" x="168" y="206" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="232" y="224" text-anchor="middle">Hybrid search</text>
+              <text class="d-sub" x="232" y="239" text-anchor="middle">keyword and semantic</text>
+              <text class="d-sub" x="232" y="252" text-anchor="middle">in one query</text>
+              <rect class="d-node" x="316" y="206" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="380" y="224" text-anchor="middle">LLM rerank</text>
+              <text class="d-sub" x="380" y="239" text-anchor="middle">reads the shortlist</text>
+              <text class="d-sub" x="380" y="252" text-anchor="middle">and states confidence</text>
+              <rect class="d-gate" x="464" y="206" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="528" y="224" text-anchor="middle">Confidence gate</text>
+              <text class="d-sub" x="528" y="239" text-anchor="middle">decides what</text>
+              <text class="d-sub" x="528" y="252" text-anchor="middle">the user sees</text>
+              <rect class="d-node" x="612" y="206" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="676" y="224" text-anchor="middle">Answer</text>
+              <text class="d-sub" x="676" y="239" text-anchor="middle">high: 1 source</text>
+              <text class="d-sub" x="676" y="252" text-anchor="middle">medium: 2, low: none</text>
+              <line class="d-edge" x1="149" y1="233" x2="165" y2="233"></line>
+              <line class="d-edge" x1="297" y1="233" x2="313" y2="233"></line>
+              <line class="d-edge" x1="445" y1="233" x2="461" y2="233"></line>
+              <line class="d-edge" x1="593" y1="233" x2="609" y2="233"></line>
+              <text class="d-label" x="740" y="282" text-anchor="end">low confidence cites nothing, and offers a pre-filled ticket instead</text>
+            </svg>
+            <figcaption>The support loop. Knowledge enters only after an engineer approves the model’s draft; on the way out, the reranker’s confidence, not the search score, decides how many sources the user sees.</figcaption>
+          </figure>
+          <h4>Designed next</h4>
+          <p>Diagnoses a user marks as helpful become knowledge records, so a repeat failure is answered from precedent without touching a source system. Unrated ones stay hypotheses and are never indexed.</p>
+          <p class="built">Built with LangGraph, MCP over streamable HTTP, AKS, Mosaic AI Vector Search, Databricks Genie, Unity Catalog, Azure Data Factory, Log Analytics and Python.</p>
+          <p><a href="#demo">Replay the demo</a></p>
+        </div>
+      </li>
+
+      <li class="row" data-tags="agentic data production">
+        <h3 class="row-h">
+          <button type="button" class="row-head" aria-expanded="true" aria-controls="p-structuring">
+            <span class="row-years">2024–26</span>
+            <span class="row-main"><span class="row-title">Agentic data structuring platform</span><span class="row-pitch">Agents read messy enterprise data and propose a schema; modellers accept or correct it.</span></span>
+            <span class="row-kind">Platform</span>
+            <span class="row-chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="row-panel" id="p-structuring">
+          <p>Enterprise source data arrives inconsistent, deeply nested and undocumented, and mapping it into a usable schema was manual work that grew with every new source. I led an agentic platform for a CPG client that reads the source, proposes a structure and hands the data modelling team a recommendation to accept or correct. Keeping a person at the decision point is what made it adoptable.</p>
+          <h4>Outcomes</h4>
+          <ul class="points">
+            <li><span class="n">70%</span> less manual data processing, with a LangGraph architecture and in-memory vector stores</li>
+            <li><span class="n">50%</span> better data consistency and accuracy, shortening stakeholder decision cycles</li>
+            <li>Extended to nested <code>.txt</code>, <code>.json</code> and <code>.csv</code> sources, with LLM recommendations for modelling decisions and an app for acting on them</li>
+          </ul>
+          <h4>Getting it into production</h4>
+          <ul class="points">
+            <li><span class="n">11</span> FastAPI microservices carrying the engine into client platforms, with versioning, OAuth 2.0, structured logging and exception handling as defaults</li>
+            <li>Two major releases with high availability; functional testing in Postman and load testing in JMeter</li>
+            <li>Automated deployment through Azure DevOps CI/CD, and client satisfaction up <span class="n">40%</span></li>
+          </ul>
+          <p class="built">Built with LangGraph, LangChain, FastAPI, OAuth 2.0, Pinecone, FAISS, Azure DevOps and JMeter.</p>
+        </div>
+      </li>
+
+      <li class="row" data-tags="retrieval production">
+        <h3 class="row-h">
+          <button type="button" class="row-head" aria-expanded="true" aria-controls="p-loginsight">
+            <span class="row-years">2023–24</span>
+            <span class="row-main"><span class="row-title">LogInsight</span><span class="row-pitch">Ask questions of your logs, and get a likely fix for the error.</span></span>
+            <span class="row-kind">GenAI tool</span>
+            <span class="row-chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="row-panel" id="p-loginsight">
+          <p>Conversational Q&amp;A over log data, a Streamlit dashboard for historical analysis, and a generative layer that reads error logs and proposes fixes. Active monitoring cut incident resolution time by <span class="n">50%</span>.</p>
+          <p class="built">Built with Python, Streamlit and LLMs.</p>
+        </div>
+      </li>
+
+      <li class="row" data-tags="data">
+        <h3 class="row-h">
+          <button type="button" class="row-head" aria-expanded="true" aria-controls="p-chat2data">
+            <span class="row-years">2022–23</span>
+            <span class="row-main"><span class="row-title">Chat2Data and Chat2Viz</span><span class="row-pitch">Plain-English questions in; query results and interactive charts out.</span></span>
+            <span class="row-kind">GenAI tool</span>
+            <span class="row-chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="row-panel" id="p-chat2data">
+          <p>Natural-language querying of data, and interactive Plotly charts generated from the same question. An early version of the idea behind everything since: let people ask in their own words.</p>
+          <p class="built">Built with Python, LLMs, SQL and Plotly.</p>
+        </div>
+      </li>
+
+      <li class="row" data-tags="data">
+        <h3 class="row-h">
+          <button type="button" class="row-head" aria-expanded="true" aria-controls="p-finops">
+            <span class="row-years">2022–23</span>
+            <span class="row-main"><span class="row-title">FinOps dashboards</span><span class="row-pitch">AWS cost and usage that engineers and finance can read the same way.</span></span>
+            <span class="row-kind">Dashboards</span>
+            <span class="row-chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="row-panel" id="p-finops">
+          <p>EC2 and AWS cost and usage analysis, built so technical and non-technical stakeholders could act on the same numbers.</p>
+        </div>
+      </li>
+
+      <li class="row" data-tags="research">
+        <h3 class="row-h">
+          <button type="button" class="row-head" aria-expanded="true" aria-controls="p-paper">
+            <span class="row-years">2022</span>
+            <span class="row-main"><span class="row-title">Benders decomposition for water networks</span><span class="row-pitch">Same optimal profit under uncertainty, reached with far less computation.</span></span>
+            <span class="row-kind">Peer-reviewed paper</span>
+            <span class="row-chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="row-panel" id="p-paper">
+          <p>Bharadwaj, R. and Chaturvedi, N. D. (2022). <i>Maximizing Profit Using Benders Decomposition in Two-Stage Stochastic Water Distribution Network.</i> Chemical Engineering Transactions, 94, 799–804.</p>
+          <p>A two-stage stochastic optimisation model for water distribution under uncertainty, compared with a Benders decomposition formulation. Both reached the same optimal profit; the decomposed model got there far more efficiently.</p>
+          <p><a href="https://doi.org/10.3303/CET2294133" target="_blank" rel="noopener">Read the paper (DOI 10.3303/CET2294133)</a></p>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+  <section class="wrap band" id="career" aria-labelledby="career-title">
+    <h2 id="career-title">Career</h2>
+    <p class="section-intro">From chemical engineering to production AI, and now medical imaging. Pick a point on the line.</p>
+
+    <div class="timeline">
+      <a class="t-tab" href="#tp-iit"><span class="t-year">2018</span><span class="t-label">B.Tech, IIT Patna</span></a>
+      <a class="t-tab" href="#tp-dgh"><span class="t-year">2021</span><span class="t-label">Summer intern, DGH</span></a>
+      <a class="t-tab" href="#tp-se"><span class="t-year">2022</span><span class="t-label">Software Engineer</span></a>
+      <a class="t-tab" href="#tp-sse"><span class="t-year">2023</span><span class="t-label">Senior Software Engineer</span></a>
+      <a class="t-tab" href="#tp-de"><span class="t-year">2024</span><span class="t-label">Data Engineer</span></a>
+      <a class="t-tab" href="#tp-lead" data-default><span class="t-year">Jan 2026</span><span class="t-label">Lead, Data &amp; AI Labs</span></a>
+      <a class="t-tab" href="#tp-ucl"><span class="t-year">Sep 2026, now</span><span class="t-label">MSc, UCL</span></a>
+    </div>
+
+    <div class="t-panels">
+      <div class="t-panel" id="tp-iit">
+        <h3>B.Tech, Chemical Engineering</h3>
+        <p class="t-meta">Indian Institute of Technology Patna, 2018–2022</p>
+        <ul class="points">
+          <li>CPI 7.93 out of 10; degree conferred December 2022</li>
+          <li>Final-year research on stochastic optimisation became a peer-reviewed paper in Chemical Engineering Transactions</li>
+        </ul>
+      </div>
+      <div class="t-panel" id="tp-dgh">
+        <h3>Summer intern</h3>
+        <p class="t-meta">Directorate General of Hydrocarbons, Ministry of Petroleum and Natural Gas, May–July 2021</p>
+        <ul class="points">
+          <li>Project on a systematic procedure for effective field development plans, in the Policy and Planning Cell</li>
+          <li>Analysed hydrocarbon field data to inform policy recommendations for upstream operations</li>
+        </ul>
+      </div>
+      <div class="t-panel" id="tp-se">
+        <h3>Software Engineer</h3>
+        <p class="t-meta">Tiger Analytics, Bengaluru, July 2022 – July 2023 (joined as an Analyst)</p>
+        <ul class="points">
+          <li>Built Chat2Data and Chat2Viz for natural-language querying and interactive Plotly charts</li>
+          <li>Designed FinOps dashboards for EC2 and AWS cost analysis</li>
+        </ul>
+      </div>
+      <div class="t-panel" id="tp-sse">
+        <h3>Senior Software Engineer</h3>
+        <p class="t-meta">Tiger Analytics, Bengaluru, July 2023 – July 2024</p>
+        <ul class="points">
+          <li>Built LogInsight: chat over log data and error retrieval with generative AI</li>
+          <li>Streamlit dashboards for historical log analysis and real-time operational insight</li>
+          <li>Active log monitoring that cut incident resolution time by <span class="n">50%</span></li>
+        </ul>
+      </div>
+      <div class="t-panel" id="tp-de">
+        <h3>Data Engineer</h3>
+        <p class="t-meta">Tiger Analytics, Bengaluru, July 2024 – January 2026</p>
+        <ul class="points">
+          <li>Led the agentic data structuring platform for a CPG client</li>
+          <li><span class="n">11</span> production FastAPI microservices with OAuth 2.0 and Azure DevOps CI/CD</li>
+          <li><span class="n">70%</span> less manual data processing and <span class="n">40%</span> higher client satisfaction</li>
+        </ul>
+      </div>
+      <div class="t-panel" id="tp-lead">
+        <h3>Lead, Data &amp; AI Labs</h3>
+        <p class="t-meta">Tiger Analytics, Bengaluru, January – September 2026</p>
+        <ul class="points">
+          <li>Built the LangGraph supervisor for a multi-agent enterprise assistant, rolled out to production</li>
+          <li>Implemented the support-assistant MCP server on AKS, over historical support tickets</li>
+          <li>Extended the structuring platform to nested formats, with an app for modelling teams</li>
+        </ul>
+      </div>
+      <div class="t-panel" id="tp-ucl">
+        <h3>MSc, Artificial Intelligence and Medical Imaging</h3>
+        <p class="t-meta">University College London, September 2026 – 2027</p>
+        <ul class="points">
+          <li>Learning to work with imaging data properly and to build models that are genuinely useful for disease detection</li>
+          <li>Open to AI/ML roles in London: full-time, internship or fixed-term</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band" id="toolkit" aria-labelledby="toolkit-title">
+    <h2 id="toolkit-title">Toolkit</h2>
+    <div class="kits">
+      <div>
+        <h3>Agentic AI</h3>
+        <ul><li>LangGraph and LangChain</li><li>MCP servers and gateways</li><li>Supervisor routing</li><li>Human-in-the-loop review</li></ul>
+      </div>
+      <div>
+        <h3>Retrieval and search</h3>
+        <ul><li>Mosaic AI Vector Search</li><li>Pinecone and FAISS</li><li>Hybrid search and LLM reranking</li><li>Vision models for screenshots</li></ul>
+      </div>
+      <div>
+        <h3>Data and cloud</h3>
+        <ul><li>Databricks, Unity Catalog, Genie</li><li>Azure Data Factory and AKS</li><li>Log Analytics</li><li>GCP and SQL</li></ul>
+      </div>
+      <div>
+        <h3>Shipping it</h3>
+        <ul><li>Python and FastAPI</li><li>OAuth 2.0 and versioned APIs</li><li>Azure DevOps CI/CD</li><li>Postman and JMeter load tests</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap band" id="contact" aria-labelledby="contact-title">
+    <div class="contact-box">
+      <h2 id="contact-title">Hiring for AI or ML in London?</h2>
+      <p>I’m open to full-time, internship and fixed-term roles. Email is the quickest way to reach me, and I’m happy to send my CV.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:raghhavbharadwaj@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/raghav-bharadwaj-204995192" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <!-- DEPLOY NOTE: to serve the CV directly, add cv.pdf beside this file and change the next link to href="cv.pdf" with the text "Download my CV" -->
+        <a class="btn" href="mailto:raghhavbharadwaj@gmail.com?subject=CV%20request">Ask for my CV</a>
+      </div>
+      <p class="contact-plain">raghhavbharadwaj@gmail.com</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p class="footer">Built by hand with HTML, CSS and a little JavaScript. No trackers, no cookies.</p>
+</footer>
 
 <script>
-  (function () {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.rail-nav a'));
-    if (!links.length || !('IntersectionObserver' in window)) return;
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-    var order = links.map(function (a) { return a.getAttribute('href').slice(1); });
-    var visible = {};
-
-    function paint() {
-      var current = null;
-      for (var i = 0; i < order.length; i++) {
-        if (visible[order[i]]) { current = order[i]; break; }
-      }
-      links.forEach(function (a) {
-        if (a.getAttribute('href').slice(1) === current) a.setAttribute('aria-current', 'true');
-        else a.removeAttribute('aria-current');
-      });
+  /* ---------- 1. scripted assistant replay ---------- */
+  var SCENARIOS = {
+    failed: {
+      q: 'Why did last night’s load fail?',
+      steps: [
+        { t: '0.00', who: 'Supervisor', msg: 'Failure question, sent to the failure agent', on: ['n-sup', 'e-sup-fail', 'n-fail'] },
+        { t: '0.21', who: 'Failure agent', msg: 'Calls the pipeline-diagnosis tool', on: ['e-fail-gw', 'n-gw'] },
+        { t: '0.24', who: 'MCP gateway', msg: 'Token, correlation ID c-7f3a, read-only', on: ['e-gw-evid', 'n-evid'] },
+        { t: '1.08', who: 'Evidence', msg: 'Pipeline fine; the Databricks job failed' },
+        { t: '1.52', who: 'Failure agent', msg: 'Calls the failed-run tool for the real run' },
+        { t: '2.37', who: 'Evidence', msg: 'load_orders: driver out of memory, no log', err: true },
+        { t: '2.81', who: 'Supervisor', msg: 'Writes the answer with two fixes' }
+      ],
+      answer: '<p>The pipeline was fine; the Databricks job it started failed in <code>load_orders</code>. The driver ran out of memory before the notebook could log anything, so the app logs only say “workflow failed”.</p><p>Fix: more driver memory for that task, and split the oversized partition.</p>',
+      meta: [['Evidence', 'the job’s own run record'], ['Access', 'read-only']]
+    },
+    known: {
+      q: 'Anyone seen “column count mismatch” before?',
+      steps: [
+        { t: '0.00', who: 'Supervisor', msg: 'Support question, sent to the knowledge agent', on: ['n-sup', 'e-sup-know', 'n-know'] },
+        { t: '0.19', who: 'Knowledge agent', msg: 'Calls support search with the exact error', on: ['e-know-gw', 'n-gw'] },
+        { t: '0.22', who: 'MCP gateway', msg: 'Token and correlation ID c-91f2', on: ['e-gw-kb', 'n-kb'] },
+        { t: '0.71', who: 'Support KB', msg: 'Hybrid search: keyword and semantic at once' },
+        { t: '1.29', who: 'Support KB', msg: 'LLM rerank: strong match, confidence high' },
+        { t: '1.66', who: 'Supervisor', msg: 'Writes the answer, citing 1 resolved ticket' }
+      ],
+      answer: '<p>Yes. A resolved ticket matches: an upstream source added a column, so the daily load’s schema mapping no longer lined up. The fix was to update the mapping and re-run the load.</p>',
+      meta: [['Confidence', 'high'], ['Sources shown', '1']]
+    },
+    novel: {
+      q: 'Seen “stale watermark on the returns feed”?',
+      steps: [
+        { t: '0.00', who: 'Supervisor', msg: 'Support question, sent to the knowledge agent', on: ['n-sup', 'e-sup-know', 'n-know'] },
+        { t: '0.18', who: 'Knowledge agent', msg: 'Calls support search with the error text', on: ['e-know-gw', 'n-gw'] },
+        { t: '0.21', who: 'MCP gateway', msg: 'Token and correlation ID c-44be', on: ['e-gw-kb', 'n-kb'] },
+        { t: '0.69', who: 'Support KB', msg: 'Hybrid search: only loose matches' },
+        { t: '1.31', who: 'Support KB', msg: 'LLM rerank: nothing fits, confidence low' },
+        { t: '1.70', who: 'Supervisor', msg: 'Cites nothing; offers a pre-filled ticket' }
+      ],
+      answer: '<p>I couldn’t find a reliable precedent, so I won’t cite a near-miss. Want me to raise a ticket? I’ve pre-filled it with the error text and the feed name from this chat.</p>',
+      meta: [['Confidence', 'low'], ['Sources shown', '0'], ['Next step', 'pre-filled ticket']]
+    },
+    data: {
+      q: 'What share of orders shipped late?',
+      steps: [
+        { t: '0.00', who: 'Supervisor', msg: 'Data question, sent to the data agent', on: ['n-sup', 'e-sup-data', 'n-data'] },
+        { t: '0.20', who: 'Data agent', msg: 'Starts a Genie data conversation', on: ['e-data-gw', 'n-gw'] },
+        { t: '0.23', who: 'MCP gateway', msg: 'Token and correlation ID c-2d07', on: ['e-gw-genie', 'n-genie'] },
+        { t: '0.95', who: 'Genie data', msg: 'Writes SQL over governed Unity Catalog tables' },
+        { t: '1.74', who: 'Data agent', msg: 'Polls until the result is ready' },
+        { t: '2.06', who: 'Supervisor', msg: 'Writes the answer with a result table' }
+      ],
+      answer: '<p>6.2% of orders shipped late last month, up from 5.1% the month before. Most of the rise came from one region.</p><table><thead><tr><th scope="col">Region</th><th scope="col">Late share</th></tr></thead><tbody><tr><td>North</td><td class="n">4.8%</td></tr><tr><td>South</td><td class="n">9.7%</td></tr><tr><td>West</td><td class="n">4.1%</td></tr></tbody></table>',
+      meta: [['Source', 'governed tables, read through Genie']]
     }
+  };
 
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
-      paint();
-    }, { rootMargin: '-10% 0px -70% 0px', threshold: 0 });
+  var demo = document.getElementById('demo');
+  if (demo) {
+    var flow = $('.flow', demo), trace = $('#trace'), answer = $('#answer');
+    var asked = $('#asked-text'), stepEl = $('#step'), replay = $('#replay');
+    var chips = $$('.chip', demo), timers = [], current = null;
 
-    order.forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) io.observe(el);
+    var clear = function () {
+      timers.forEach(clearTimeout); timers = [];
+      $$('.on', flow).forEach(function (el) { el.classList.remove('on'); });
+      flow.classList.remove('done');
+      trace.innerHTML = ''; answer.innerHTML = '';
+    };
+    var light = function (ids) {
+      (ids || []).forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add('on'); });
+    };
+    var addLine = function (s, animate) {
+      var li = document.createElement('li');
+      if (s.err) li.classList.add('err');
+      if (animate) li.classList.add('new');
+      li.innerHTML = '<span class="t">' + s.t + '</span><span class="who">' + s.who + '</span><span class="msg">' + s.msg + '</span>';
+      trace.appendChild(li);
+    };
+    var finish = function (sc, announce) {
+      flow.classList.add('done');
+      var meta = sc.meta.map(function (m) { return '<span>' + m[0] + ': <b>' + m[1] + '</b></span>'; }).join('');
+      answer.setAttribute('aria-live', announce ? 'polite' : 'off');
+      answer.innerHTML = sc.answer + '<p class="meta">' + meta + '</p>';
+      stepEl.textContent = 'Done';
+      replay.disabled = false;
+    };
+    var run = function (key, announce) {
+      var sc = SCENARIOS[key];
+      if (!sc) return;
+      clear(); current = key;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-scenario') === key)); });
+      asked.textContent = sc.q;
+      replay.disabled = true;
+      var n = sc.steps.length;
+      if (reduce) {
+        sc.steps.forEach(function (s) { light(s.on); addLine(s, false); });
+        finish(sc, announce);
+        return;
+      }
+      sc.steps.forEach(function (s, i) {
+        timers.push(setTimeout(function () {
+          light(s.on); addLine(s, true);
+          stepEl.textContent = 'Step ' + (i + 1) + ' of ' + n;
+        }, 250 + i * 620));
+      });
+      timers.push(setTimeout(function () { finish(sc, announce); }, 400 + n * 620));
+    };
+
+    chips.forEach(function (c) { c.addEventListener('click', function () { run(c.getAttribute('data-scenario'), true); }); });
+    replay.addEventListener('click', function () { if (current) run(current, true); });
+
+    // Play the first question once, the first time the console comes into view.
+    var started = false;
+    var autostart = function () { if (!started) { started = true; run('failed', false); } };
+    if (hasIO) {
+      var ioDemo = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { ioDemo.disconnect(); autostart(); }
+      }, { threshold: 0.4 });
+      ioDemo.observe(demo);
+    } else {
+      autostart();
+    }
+  }
+
+  /* ---------- 2. measured outcomes count up once ---------- */
+  var readouts = $('.readouts');
+  if (readouts && !reduce && hasIO) {
+    var nums = $$('.num', readouts);
+    var box = readouts.getBoundingClientRect();
+    if (box.top > window.innerHeight) {
+      nums.forEach(function (el) { el.textContent = '0'; });
+      readouts.classList.add('armed');
+      var showFinal = function () { nums.forEach(function (el) { el.textContent = el.getAttribute('data-to'); }); readouts.classList.add('run'); };
+      window.addEventListener('beforeprint', showFinal);
+      var ioNums = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        ioNums.disconnect();
+        readouts.classList.add('run');
+        var t0 = performance.now(), dur = 1200;
+        var tick = function (now) {
+          var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          nums.forEach(function (el) { el.textContent = String(Math.round(e * Number(el.getAttribute('data-to')))); });
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, { threshold: 0.3 });
+      ioNums.observe(readouts);
+    }
+  }
+
+  /* ---------- 3. expandable work rows ---------- */
+  $$('.row-head').forEach(function (btn, i) {
+    var panel = document.getElementById(btn.getAttribute('aria-controls'));
+    var setOpen = function (open) { btn.setAttribute('aria-expanded', String(open)); panel.hidden = !open; };
+    setOpen(i === 0);
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      setOpen(open);
+      if (open && !reduce) { panel.classList.remove('opening'); void panel.offsetWidth; panel.classList.add('opening'); }
     });
-  })();
+  });
+
+  /* ---------- 4. skill filters ---------- */
+  var filters = $$('.filter'), rows = $$('.worklist .row'), status = $('#filter-status');
+  filters.forEach(function (f) {
+    f.addEventListener('click', function () {
+      var key = f.getAttribute('data-filter'), shown = 0;
+      filters.forEach(function (x) { x.setAttribute('aria-pressed', String(x === f)); });
+      rows.forEach(function (r) {
+        var match = key === 'all' || (' ' + r.getAttribute('data-tags') + ' ').indexOf(' ' + key + ' ') > -1;
+        r.hidden = !match;
+        if (match) shown++;
+      });
+      status.textContent = key === 'all'
+        ? 'Showing all ' + rows.length + ' projects'
+        : 'Showing ' + shown + ' of ' + rows.length + ' projects for ' + f.textContent;
+    });
+  });
+
+  /* ---------- 5. career scrubber (tabs) ---------- */
+  var tl = $('.timeline');
+  if (tl) {
+    var tabs = $$('.t-tab', tl);
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('href').slice(1)); });
+    tl.setAttribute('role', 'tablist');
+    tl.setAttribute('aria-label', 'Career timeline');
+    var select = function (i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+      if (tl.scrollWidth > tl.clientWidth) tl.scrollTo({ left: Math.max(0, tabs[i].offsetLeft - 20), behavior: reduce ? 'auto' : 'smooth' });
+    };
+    tabs.forEach(function (t, i) {
+      t.setAttribute('role', 'tab');
+      t.id = 'tab-' + panels[i].id;
+      t.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', t.id);
+      panels[i].tabIndex = 0;
+      t.addEventListener('click', function (e) { e.preventDefault(); select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var j = null;
+        if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') j = 0;
+        else if (e.key === 'End') j = tabs.length - 1;
+        if (j !== null) { e.preventDefault(); select(j, true); }
+      });
+    });
+    var start = 0;
+    tabs.forEach(function (t, i) { if (t.hasAttribute('data-default')) start = i; });
+    select(start, false);
+  }
+
+  /* ---------- 6. top bar marks the section in view ---------- */
+  var navLinks = $$('.topbar nav a');
+  if (navLinks.length && hasIO) {
+    var byId = {};
+    navLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var ioNav = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
+        if (byId[e.target.id]) byId[e.target.id].setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) ioNav.observe(el); });
+  }
+})();
 </script>
 </body>
 </html>
