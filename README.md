@@ -1,115 +1,69 @@
 # Personal site — Raghav Bharadwaj
 
-Static, single page, no build step. `index.html` is the whole site.
+Live at **<https://raghavbhardwaj24.github.io/portfolio/>**
 
----
+A static single page with no build step and no third-party requests. GitHub Pages serves it straight from the `main` branch.
 
-## Deploy to GitHub Pages
+## Files
 
-You need a GitHub account. The repo must be **public** — Pages from a private repo requires a paid plan.
+| File | What it is |
+|---|---|
+| `index.html` | The whole site: markup, styles in `<head>`, and the script at the bottom that runs the replay, counters, filters and timeline |
+| `404.html` | Shown for any missing page under `/portfolio/` (uses absolute `/portfolio/...` paths for that reason) |
+| `og.png` | 1200 × 630 preview image shown when the link is shared on LinkedIn, Slack, WhatsApp and similar |
+| `fonts/` | Atkinson Hyperlegible Next and Mono, self-hosted, with their licence (`OFL.txt`) |
+| `robots.txt` | Allows search engines to index the site |
 
-### 1. Create the repository
+## Making edits
 
-Go to <https://github.com/new>.
+Edit `index.html` and commit to `main`. Pages redeploys in about a minute.
 
-**Name it exactly `<your-username>.github.io`.**
+| What | Where to look in `index.html` |
+|---|---|
+| Name, tagline, intro, Now / Before / Open to | `<div class="wrap hero">` → `.intro` |
+| Replay questions | the `.chips` buttons inside `<section id="demo">` |
+| Replay steps and answers | the `SCENARIOS` object in the script at the bottom. Each step's `on` list names the diagram parts to light up: `n-...` for boxes, `e-...` for arrows |
+| Measured outcomes | `<section id="impact">`; each number appears twice in a `.readout`, as `data-to` and as the visible text |
+| Projects | `<section id="work">`; each `.row` has a `data-tags` list that decides which filter buttons show it |
+| Career timeline | `<section id="career">`: one `.t-tab` link and one `.t-panel` per point on the line. `data-default` marks the one shown first |
+| Skills | `<section id="toolkit">` |
+| Email, LinkedIn, CV | `<section id="contact">`, the top bar and the hero buttons |
+| Search-result and link-preview text | the `<meta>` tags and the JSON-LD block in `<head>` |
+| Colours | the `:root` block at the top of `<style>` |
 
-If your username is `raghhav-bharadwaj`, the repo name is `raghhav-bharadwaj.github.io`. This is what gets you the clean root URL. Any other repo name puts the site at `username.github.io/repo-name/` instead.
+Colour carries meaning on this page, so keep it consistent when you add things:
 
-- Visibility: **Public**
-- Do **not** tick "Add a README" — it just gets in the way
+- **Cyan** (`--cyan`) is for system paths and anything you can click.
+- **Yellow** (`--caliper`) is for measured results and the current selection.
 
-Click **Create repository**.
+The page reads fine without JavaScript: every project and career panel is open, and the replay explains itself in one sentence. Motion is switched off for visitors who ask their system for reduced motion.
 
-### 2. Upload the files
+## Keeping client work public-safe
 
-On the empty repo page, click **uploading an existing file**.
+Case studies describe architecture and decisions only, and the replay uses made-up data. Before adding anything from a work document, take out:
 
-Drag in:
-
-- `index.html`
-- `404.html`
-- `robots.txt`
-
-Commit straight to `main`.
-
-### 3. Turn Pages on
-
-**Settings → Pages** (left sidebar).
-
-- Source: **Deploy from a branch**
-- Branch: **main**, folder: **/ (root)**
-- **Save**
-
-First build takes 1–2 minutes. Your site is then live at:
-
-```
-https://<your-username>.github.io
-```
-
-The Pages panel shows the URL and a green tick once it's up. HTTPS is automatic.
-
----
-
-## Prefer the command line?
-
-```bash
-cd portfolio-site
-git init -b main
-git add .
-git commit -m "Personal site"
-git remote add origin https://github.com/<your-username>/<your-username>.github.io.git
-git push -u origin main
-```
-
-Then do step 3 above.
-
----
+- client and internal platform names
+- internal API routes, service accounts and identities
+- table, job and tool identifiers
+- colleagues' names
+- access, security and approval details
 
 ## Adding your CV as a download
 
-The Contact section currently reads **"Available on request"** and opens an email. To serve the PDF directly instead:
+The Contact section has an **Ask for my CV** button that opens an email. To serve the PDF instead:
 
-1. Put your CV in this folder, named exactly `cv.pdf`
-2. Open `index.html` and find `DEPLOY NOTE` (one occurrence, near the end)
-3. Replace this line:
+1. Add the CV to the repo root as `cv.pdf`.
+2. In `index.html`, find `DEPLOY NOTE` (it appears once, in the Contact section).
+3. Change the link under it to `href="cv.pdf"` and its text to `Download my CV`.
 
-   ```html
-   <a href="mailto:raghhavbharadwaj@gmail.com?subject=CV%20request">Available on request</a>
-   <span class="note">Happy to send a PDF — just ask.</span>
-   ```
+The CV includes your phone number, which would then be public.
 
-   with:
+## Updating the link-preview image
 
-   ```html
-   <a href="cv.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
-   ```
-
-4. Commit and push. Pages redeploys in about a minute.
-
----
-
-## Making edits later
-
-Edit `index.html` and push — that's the entire workflow. Every change redeploys automatically.
-
-Things you'll likely want to change first:
-
-| What | Where to look |
-|---|---|
-| Job titles, dates, companies | `<ol class="timeline">` |
-| Project write-ups | `<section id="projects">` |
-| Skills | `<dl class="rows">` |
-| Email, LinkedIn | search for `mailto:` and `linkedin.com` |
-| Colours | the `:root` block at the top of `<style>` |
-| Fonts | the Google Fonts `<link>` in `<head>` |
-
-Colours are defined once as CSS variables in `:root`, with dark-mode values just below. Change `--accent` in both blocks to reskin the whole page.
-
----
+`og.png` is linked by its full URL in `<head>` (`og:image`). If you change your title, tagline or headline numbers, update the image so previews match. LinkedIn caches previews, so after a change, run the page through LinkedIn's Post Inspector to refresh it.
 
 ## Notes
 
-- **No dependencies.** The only external request is Google Fonts. If that ever fails, the page falls back to Georgia / system sans and still reads fine.
-- **Dark mode** follows the visitor's OS setting automatically.
-- **Custom domain** later: buy one, add a `CNAME` file containing just the domain, and point DNS at GitHub. Settings → Pages → Custom domain walks you through it. Nothing in `index.html` needs to change.
+- **No external requests.** Fonts are served from `fonts/`; there are no trackers or cookies.
+- **Dark only.** Printing switches to a light, single-column layout with every panel open.
+- **Custom domain:** add a `CNAME` file containing the domain and point DNS at GitHub (Settings → Pages → Custom domain). Then update the `canonical`, `og:url` and `og:image` addresses in `<head>`, and the `/portfolio/` paths in `404.html`.
