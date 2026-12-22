@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Raghav Bharadwaj · AI/ML engineer, London</title>
-  <meta name="description" content="Raghav Bharadwaj builds agentic AI systems that hold up outside the demo: multi-agent architectures, MCP tool gateways and retrieval over enterprise data. Four years of production AI; now on the MSc AI and Medical Imaging at UCL, London.">
+  <meta name="description" content="Raghav Bharadwaj builds agentic AI systems that hold up outside the demo: multi-agent architectures, MCP tool gateways, retrieval over enterprise data and LLM evaluation with MLflow. Four years of production AI; now on the MSc AI and Medical Imaging at UCL, London.">
   <link rel="canonical" href="https://raghavbhardwaj24.github.io/portfolio/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1118'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%234ccfe6' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Verdana,sans-serif' font-size='34' font-weight='700' fill='%234ccfe6'%3ER%3C/text%3E%3C/svg%3E">
   <meta name="theme-color" content="#0a1118">
@@ -34,8 +34,14 @@
     "address": { "@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB" },
     "affiliation": { "@type": "CollegeOrUniversity", "name": "University College London" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Patna" },
+    "hasCredential": {
+      "@type": "EducationalOccupationalCredential",
+      "name": "Databricks Certified Generative AI Engineer Associate",
+      "credentialCategory": "certification",
+      "recognizedBy": { "@type": "Organization", "name": "Databricks" }
+    },
     "sameAs": ["https://www.linkedin.com/in/raghav-bharadwaj-204995192"],
-    "knowsAbout": ["Agentic AI", "Multi-agent systems", "Model Context Protocol", "Retrieval-augmented generation", "LangGraph", "Databricks", "Medical imaging"]
+    "knowsAbout": ["Agentic AI", "Multi-agent systems", "Model Context Protocol", "Retrieval-augmented generation", "LLM evaluation", "MLflow", "LangGraph", "Databricks", "Medical imaging"]
   }
   </script>
 
@@ -205,7 +211,7 @@
   .trace {
     font-family: var(--mono); font-size: .77rem; line-height: 1.5;
     background: var(--room); border: 1px solid var(--grid); border-radius: 8px;
-    padding: 10px 12px; min-height: calc(7 * 1.5em + 22px);
+    padding: 10px 12px; min-height: calc(8 * 1.5em + 22px);
   }
   .trace li { display: grid; grid-template-columns: 2.9em 9.6em minmax(0, 1fr); gap: 10px; }
   .trace .t { color: var(--fog); }
@@ -215,11 +221,16 @@
   .trace .new { animation: line-in .25s ease-out; }
   @keyframes line-in { from { opacity: 0; transform: translateY(3px); } }
 
-  .answer { border-left: 2px solid var(--caliper); padding: 2px 0 2px 14px; min-height: 9.2em; }
+  .answer { border-left: 2px solid var(--caliper); padding: 2px 0 2px 14px; min-height: 11em; }
   .answer p { font-size: .98rem; }
   .answer p + p { margin-top: 8px; }
   .answer .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--fog); font-size: .86rem; }
   .answer .meta b { color: var(--caliper); font-weight: 600; }
+  .answer .judges .fail { color: var(--signal); }
+  .answer .judges.scoring span { animation: line-in .3s ease-out both; }
+  .answer .judges.scoring span:nth-child(2) { animation-delay: .25s; }
+  .answer .judges.scoring span:nth-child(3) { animation-delay: .5s; }
+  .answer .judges.scoring span:nth-child(4) { animation-delay: .75s; }
   .answer table { margin-top: 10px; border-collapse: collapse; font-size: .9rem; }
   .answer th, .answer td { text-align: left; padding: 4px 22px 4px 0; border-bottom: 1px solid var(--grid); }
   .answer th { color: var(--fog); font-weight: 500; }
@@ -295,7 +306,8 @@
   .loop .d-gate { fill: rgba(242, 193, 78, .08); stroke: var(--caliper); stroke-width: 1; }
   .loop .d-store { fill: none; stroke: var(--fog); stroke-width: 1; stroke-dasharray: 4 3; }
   .loop .d-edge { fill: none; stroke: var(--wire); stroke-width: 1.2; marker-end: url(#m-loop); }
-  .loop #m-loop polygon { fill: var(--wire); }
+  .loop #m-loop polygon, .loop #m-eval polygon { fill: var(--wire); }
+  #p-evaluation .d-edge { marker-end: url(#m-eval); }
   .loop .d-title { fill: var(--film); font-family: var(--sans); font-size: 12.5px; font-weight: 600; }
   .loop .d-sub { fill: var(--fog); font-family: var(--sans); font-size: 10.5px; }
   .loop .d-label { fill: var(--fog); font-family: var(--mono); font-size: 10px; }
@@ -326,7 +338,7 @@
   .t-panel .points { margin-top: 16px; }
 
   /* ---------- toolkit ---------- */
-  .kits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; margin-top: 40px; }
+  .kits { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
   .kits h3 { font-size: 1.04rem; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid var(--grid); }
   .kits ul { margin-top: 8px; }
   .kits li { color: var(--fog); padding: 5px 0; }
@@ -421,7 +433,7 @@
     <div class="intro">
       <h1>Raghav Bharadwaj</h1>
       <p class="lede">I build agentic AI systems that hold up outside the demo.</p>
-      <p class="intro-body">Four years shipping production AI for enterprise clients at Tiger Analytics: multi-agent assistants, retrieval over company data, and the services that keep them running. Now studying AI and Medical Imaging at UCL.</p>
+      <p class="intro-body">Four years shipping production AI for enterprise clients at Tiger Analytics: multi-agent assistants, retrieval over company data, the services that run them, and the evaluation that shows they work. Now studying AI and Medical Imaging at UCL.</p>
       <div class="actions">
         <a class="btn btn-primary" href="mailto:raghhavbharadwaj@gmail.com">Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/raghav-bharadwaj-204995192" target="_blank" rel="noopener">LinkedIn</a>
@@ -429,6 +441,7 @@
       <dl class="status">
         <div><dt>Now</dt><dd>MSc AI and Medical Imaging, UCL, 2026–27</dd></div>
         <div><dt>Before</dt><dd>Four years at Tiger Analytics, most recently Lead, Data &amp; AI Labs</dd></div>
+        <div><dt>Certified</dt><dd>Databricks Generative AI Engineer Associate, December 2026</dd></div>
         <div><dt>Open to</dt><dd>AI/ML roles in London: full-time, internship or <span class="nw">fixed-term</span></dd></div>
       </dl>
     </div>
@@ -444,6 +457,7 @@
         <button type="button" class="chip" data-scenario="known" aria-pressed="false">Seen this error before?</button>
         <button type="button" class="chip" data-scenario="novel" aria-pressed="false">A brand-new error</button>
         <button type="button" class="chip" data-scenario="data" aria-pressed="false">What does the data show?</button>
+        <button type="button" class="chip" data-scenario="judged" aria-pressed="false">When a judge says no</button>
       </div>
 
       <div class="asked-row">
@@ -455,11 +469,12 @@
       </div>
 
       <svg class="flow" viewBox="0 0 440 216" role="img" aria-labelledby="flow-title">
-        <title id="flow-title">Route map: a supervisor, three specialist agents, one MCP gateway and four services</title>
+        <title id="flow-title">Route map: a supervisor, three specialist agents, one MCP gateway and four services, with MLflow tracing each run for the judges</title>
         <defs>
           <marker id="m-dim" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0,1 8,4 0,7"></polygon></marker>
           <marker id="m-lit" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><polygon points="0,1 8,4 0,7"></polygon></marker>
         </defs>
+        <path class="edge" id="e-sup-eval" d="M280 20 H298"></path>
         <path class="edge" id="e-sup-know" d="M220 36 V52 H76 V66"></path>
         <path class="edge" id="e-sup-data" d="M220 36 V66"></path>
         <path class="edge" id="e-sup-fail" d="M220 36 V52 H364 V66"></path>
@@ -472,6 +487,7 @@
         <path class="edge" id="e-gw-evid" d="M379 160 V178"></path>
 
         <g class="node" id="n-sup"><rect x="160" y="4" width="120" height="32" rx="6"></rect><text x="220" y="25" text-anchor="middle">Supervisor</text></g>
+        <g class="node" id="n-eval"><rect x="300" y="4" width="128" height="32" rx="6"></rect><text x="364" y="18" text-anchor="middle">MLflow</text><text class="sub" x="364" y="30" text-anchor="middle">traces and judges</text></g>
         <g class="node" id="n-know"><rect x="12" y="68" width="128" height="32" rx="6"></rect><text x="76" y="89" text-anchor="middle">Knowledge agent</text></g>
         <g class="node" id="n-data"><rect x="156" y="68" width="128" height="32" rx="6"></rect><text x="220" y="89" text-anchor="middle">Data agent</text></g>
         <g class="node" id="n-fail"><rect x="300" y="68" width="128" height="32" rx="6"></rect><text x="364" y="89" text-anchor="middle">Failure agent</text></g>
@@ -490,8 +506,8 @@
         <p class="empty">The answer appears here.</p>
       </div>
 
-      <p class="console-foot">Replay with made-up data. No model or company system is called.</p>
-      <noscript><p class="console-foot">The replay needs JavaScript. In short: a supervisor routes each question to a specialist agent, and every agent reaches company systems only through one MCP gateway.</p></noscript>
+      <p class="console-foot">Replay with made-up data and example judges. No model or company system is called.</p>
+      <noscript><p class="console-foot">The replay needs JavaScript. In short: a supervisor routes each question to a specialist agent, every agent reaches company systems only through one MCP gateway, and MLflow traces each run so that judges can score it.</p></noscript>
     </section>
   </div>
 
@@ -540,21 +556,22 @@
 
   <section class="wrap band" id="work" aria-labelledby="work-title">
     <h2 id="work-title">Work</h2>
-    <p class="section-intro">Six projects, newest first. Filter by the kind of work you’re hiring for, and open any row for the details.</p>
+    <p class="section-intro">Seven projects, newest first. Filter by the kind of work you’re hiring for, and open any row for the details.</p>
 
     <div class="filters" role="group" aria-label="Filter projects">
       <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
       <button type="button" class="filter" data-filter="agentic" aria-pressed="false">Agentic AI</button>
+      <button type="button" class="filter" data-filter="evaluation" aria-pressed="false">Evaluation</button>
       <button type="button" class="filter" data-filter="retrieval" aria-pressed="false">Retrieval and search</button>
       <button type="button" class="filter" data-filter="data" aria-pressed="false">Data platforms</button>
       <button type="button" class="filter" data-filter="production" aria-pressed="false">Production engineering</button>
       <button type="button" class="filter" data-filter="research" aria-pressed="false">Research</button>
     </div>
-    <p class="filter-status" id="filter-status" aria-live="polite">Showing all 6 projects</p>
+    <p class="filter-status" id="filter-status" aria-live="polite">Showing all 7 projects</p>
 
     <ul class="worklist">
 
-      <li class="row" data-tags="agentic retrieval production">
+      <li class="row" data-tags="agentic evaluation retrieval production">
         <h3 class="row-h">
           <button type="button" class="row-head" aria-expanded="true" aria-controls="p-assistant">
             <span class="row-years">2026</span>
@@ -572,8 +589,9 @@
             <li><b>Knowledge enters only after review.</b> A vision model and an LLM draft each record from a resolved ticket, and an engineer approves it before it is indexed.</li>
             <li><b>Confidence decides what’s shown.</b> Hybrid search, then an LLM rerank that states its confidence. Low confidence cites nothing and offers a pre-filled ticket instead of a near-miss.</li>
             <li><b>Failure analysis is read-only.</b> Run records come through a separate evidence service, so the worst a bug can do is give a wrong answer, never change a production system.</li>
+            <li><b>Runs are traced and scored.</b> MLflow records what each agent did, and LLM judges score the result against known answers. <a href="#p-evaluation" data-open="p-evaluation">How the evaluation works</a></li>
           </ul>
-          <figure class="loop">
+          <figure class="loop" tabindex="0">
             <svg viewBox="0 0 760 292" role="img" aria-labelledby="loop-title">
               <title id="loop-title">Support loop. Write path: a resolved ticket is cleaned, its screenshots are described by a vision model, an LLM extracts the problem, cause, fix and a confidence score, and an engineer approves the draft before it is indexed. Read path: a question goes through hybrid search, an LLM rerank that states its confidence, and a confidence gate that shows one source for high confidence, two for medium and none for low.</title>
               <defs>
@@ -642,8 +660,72 @@
           </figure>
           <h4>Designed next</h4>
           <p>Diagnoses a user marks as helpful become knowledge records, so a repeat failure is answered from precedent without touching a source system. Unrated ones stay hypotheses and are never indexed.</p>
-          <p class="built">Built with LangGraph, MCP over streamable HTTP, AKS, Mosaic AI Vector Search, Databricks Genie, Unity Catalog, Azure Data Factory, Log Analytics and Python.</p>
+          <p class="built">Built with LangGraph, MCP over streamable HTTP, AKS, Databricks (MLflow, Mosaic AI Vector Search over Delta tables, Genie, Unity Catalog, Lakebase), Azure Data Factory, Log Analytics and Python.</p>
           <p><a href="#demo">Replay the demo</a></p>
+        </div>
+      </li>
+
+      <li class="row" data-tags="evaluation agentic production">
+        <h3 class="row-h">
+          <button type="button" class="row-head" aria-expanded="true" aria-controls="p-evaluation">
+            <span class="row-years">2026</span>
+            <span class="row-main"><span class="row-title">Evaluation and tracing for agents and APIs</span><span class="row-pitch">Judges matched to what each API does, scoring against known answers.</span></span>
+            <span class="row-kind">LLM evaluation</span>
+            <span class="row-chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="row-panel" id="p-evaluation">
+          <p>An agent can sound right and still be wrong, and a router, a retriever and a data API each go wrong in their own way. I set up evaluation and tracing in Databricks MLflow for the multi-agent assistant and the production APIs, so each one is scored on the job it actually does.</p>
+          <h4>What I set up</h4>
+          <ul class="points">
+            <li><b>Judges that fit the API.</b> Built-in LLM judges where a standard check is enough, and custom ones where an API needs its own definition of a good answer.</li>
+            <li><b>Ground truth to score against.</b> Custom datasets of inputs with known answers, so a pass means correct and not just plausible.</li>
+            <li><b>A trace behind the score.</b> MLflow records the steps of a run, so a poor score leads back to the step that caused it.</li>
+            <li><b>Prompts as versions.</b> Prompts live in the MLflow Prompt Registry, with separate versions for development and production.</li>
+          </ul>
+          <figure class="loop" tabindex="0">
+            <svg viewBox="0 0 760 196" role="img" aria-labelledby="eval-title">
+              <title id="eval-title">One evaluation run. A prompt version from the registry runs in the assistant or an API, MLflow records the trace, and built-in and custom judges turn it into scores. A ground-truth dataset supplies the inputs to the run and the known answers to the judges.</title>
+              <defs>
+                <marker id="m-eval" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><polygon points="0,1 8,4 0,7"></polygon></marker>
+              </defs>
+              <text class="d-lane" x="20" y="14">One evaluation run</text>
+              <rect class="d-node" x="20" y="24" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="84" y="42" text-anchor="middle">Prompt Registry</text>
+              <text class="d-sub" x="84" y="57" text-anchor="middle">development and</text>
+              <text class="d-sub" x="84" y="70" text-anchor="middle">production versions</text>
+              <rect class="d-node" x="168" y="24" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="232" y="42" text-anchor="middle">Assistant or API</text>
+              <text class="d-sub" x="232" y="57" text-anchor="middle">runs that version</text>
+              <text class="d-sub" x="232" y="70" text-anchor="middle">of the prompt</text>
+              <rect class="d-node" x="316" y="24" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="380" y="42" text-anchor="middle">MLflow trace</text>
+              <text class="d-sub" x="380" y="57" text-anchor="middle">what each step</text>
+              <text class="d-sub" x="380" y="70" text-anchor="middle">received and returned</text>
+              <rect class="d-gate" x="464" y="24" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="528" y="42" text-anchor="middle">LLM judges</text>
+              <text class="d-sub" x="528" y="57" text-anchor="middle">built-in and custom,</text>
+              <text class="d-sub" x="528" y="70" text-anchor="middle">matched to the API</text>
+              <rect class="d-node" x="612" y="24" width="128" height="54" rx="4"></rect>
+              <text class="d-title" x="676" y="42" text-anchor="middle">Scores</text>
+              <text class="d-sub" x="676" y="57" text-anchor="middle">each linked to</text>
+              <text class="d-sub" x="676" y="70" text-anchor="middle">its trace</text>
+              <line class="d-edge" x1="149" y1="51" x2="165" y2="51"></line>
+              <line class="d-edge" x1="297" y1="51" x2="313" y2="51"></line>
+              <line class="d-edge" x1="445" y1="51" x2="461" y2="51"></line>
+              <line class="d-edge" x1="593" y1="51" x2="609" y2="51"></line>
+              <rect class="d-store" x="300" y="132" width="160" height="46" rx="4"></rect>
+              <text class="d-title" x="380" y="152" text-anchor="middle">Ground-truth dataset</text>
+              <text class="d-sub" x="380" y="167" text-anchor="middle">inputs with known answers</text>
+              <polyline class="d-edge" points="300,155 232,155 232,81"></polyline>
+              <text class="d-label" x="240" y="118">inputs</text>
+              <polyline class="d-edge" points="460,155 528,155 528,81"></polyline>
+              <text class="d-label" x="536" y="118">known answers</text>
+            </svg>
+            <figcaption>The ground-truth dataset feeds both ends: inputs for the run, and the known answers its judges check against.</figcaption>
+          </figure>
+          <p class="built">Built with Databricks MLflow (tracing, built-in and custom LLM judges, Prompt Registry) and Python.</p>
+          <p><a href="#demo" data-play="judged">Watch a judge fail an answer</a></p>
         </div>
       </li>
 
@@ -799,6 +881,7 @@
         <p class="t-meta">Tiger Analytics, Bengaluru, January – September 2026</p>
         <ul class="points">
           <li>Built the LangGraph supervisor for a multi-agent enterprise assistant, rolled out to production</li>
+          <li>Set up MLflow evaluation and tracing for the assistant and production APIs, with built-in and custom LLM judges</li>
           <li>Implemented the support-assistant MCP server on AKS, over historical support tickets</li>
           <li>Extended the structuring platform to nested formats, with an app for modelling teams</li>
         </ul>
@@ -808,6 +891,8 @@
         <p class="t-meta">University College London, September 2026 – 2027</p>
         <ul class="points">
           <li>Learning to work with imaging data properly and to build models that are genuinely useful for disease detection</li>
+          <li>Dissertation topic: deep-learning segmentation in digital neuropathology, benchmarking Attention U-Net and HookNet</li>
+          <li>Databricks Certified Generative AI Engineer Associate, December 2026</li>
           <li>Open to AI/ML roles in London: full-time, internship or fixed-term</li>
         </ul>
       </div>
@@ -822,12 +907,16 @@
         <ul><li>LangGraph and LangChain</li><li>MCP servers and gateways</li><li>Supervisor routing</li><li>Human-in-the-loop review</li></ul>
       </div>
       <div>
+        <h3>Evaluation and tracing</h3>
+        <ul><li>MLflow tracing</li><li>Built-in and custom LLM judges</li><li>Ground-truth datasets</li><li>MLflow Prompt Registry</li></ul>
+      </div>
+      <div>
         <h3>Retrieval and search</h3>
-        <ul><li>Mosaic AI Vector Search</li><li>Pinecone and FAISS</li><li>Hybrid search and LLM reranking</li><li>Vision models for screenshots</li></ul>
+        <ul><li>Mosaic AI Vector Search (now Databricks AI Search)</li><li>Pinecone and FAISS</li><li>Hybrid search and LLM reranking</li><li>Vision models for screenshots</li></ul>
       </div>
       <div>
         <h3>Data and cloud</h3>
-        <ul><li>Databricks, Unity Catalog, Genie</li><li>Azure Data Factory and AKS</li><li>Log Analytics</li><li>GCP and SQL</li></ul>
+        <ul><li>Databricks, Unity Catalog, Genie</li><li>Delta tables and Lakebase</li><li>Azure Data Factory and AKS</li><li>Log Analytics</li><li>GCP and SQL</li></ul>
       </div>
       <div>
         <h3>Shipping it</h3>
@@ -875,10 +964,12 @@
         { t: '1.08', who: 'Evidence', msg: 'Pipeline fine; the Databricks job failed' },
         { t: '1.52', who: 'Failure agent', msg: 'Calls the failed-run tool for the real run' },
         { t: '2.37', who: 'Evidence', msg: 'load_orders: driver out of memory, no log', err: true },
-        { t: '2.81', who: 'Supervisor', msg: 'Writes the answer with two fixes' }
+        { t: '2.81', who: 'Supervisor', msg: 'Writes the answer with two fixes' },
+        { t: '3.10', who: 'MLflow', msg: 'Trace saved; judges score the answer', on: ['e-sup-eval', 'n-eval'] }
       ],
       answer: '<p>The pipeline was fine; the Databricks job it started failed in <code>load_orders</code>. The driver ran out of memory before the notebook could log anything, so the app logs only say “workflow failed”.</p><p>Fix: more driver memory for that task, and split the oversized partition.</p>',
-      meta: [['Evidence', 'the job’s own run record'], ['Access', 'read-only']]
+      meta: [['Evidence', 'the job’s own run record'], ['Access', 'read-only']],
+      judges: [['Grounded', 1], ['Right agent', 1], ['Fix fits the cause', 1]]
     },
     known: {
       q: 'Anyone seen “column count mismatch” before?',
@@ -888,10 +979,12 @@
         { t: '0.22', who: 'MCP gateway', msg: 'Token and correlation ID c-91f2', on: ['e-gw-kb', 'n-kb'] },
         { t: '0.71', who: 'Support KB', msg: 'Hybrid search: keyword and semantic at once' },
         { t: '1.29', who: 'Support KB', msg: 'LLM rerank: strong match, confidence high' },
-        { t: '1.66', who: 'Supervisor', msg: 'Writes the answer, citing 1 resolved ticket' }
+        { t: '1.66', who: 'Supervisor', msg: 'Writes the answer, citing 1 resolved ticket' },
+        { t: '1.94', who: 'MLflow', msg: 'Trace saved; judges score the answer', on: ['e-sup-eval', 'n-eval'] }
       ],
       answer: '<p>Yes. A resolved ticket matches: an upstream source added a column, so the daily load’s schema mapping no longer lined up. The fix was to update the mapping and re-run the load.</p>',
-      meta: [['Confidence', 'high'], ['Sources shown', '1']]
+      meta: [['Confidence', 'high'], ['Sources shown', '1']],
+      judges: [['Grounded', 1], ['Right agent', 1], ['Right ticket', 1]]
     },
     novel: {
       q: 'Seen “stale watermark on the returns feed”?',
@@ -901,10 +994,12 @@
         { t: '0.21', who: 'MCP gateway', msg: 'Token and correlation ID c-44be', on: ['e-gw-kb', 'n-kb'] },
         { t: '0.69', who: 'Support KB', msg: 'Hybrid search: only loose matches' },
         { t: '1.31', who: 'Support KB', msg: 'LLM rerank: nothing fits, confidence low' },
-        { t: '1.70', who: 'Supervisor', msg: 'Cites nothing; offers a pre-filled ticket' }
+        { t: '1.70', who: 'Supervisor', msg: 'Cites nothing; offers a pre-filled ticket' },
+        { t: '1.97', who: 'MLflow', msg: 'Trace saved; judges score the answer', on: ['e-sup-eval', 'n-eval'] }
       ],
       answer: '<p>I couldn’t find a reliable precedent, so I won’t cite a near-miss. Want me to raise a ticket? I’ve pre-filled it with the error text and the feed name from this chat.</p>',
-      meta: [['Confidence', 'low'], ['Sources shown', '0'], ['Next step', 'pre-filled ticket']]
+      meta: [['Confidence', 'low'], ['Sources shown', '0'], ['Next step', 'pre-filled ticket']],
+      judges: [['Right agent', 1], ['Holds back when unsure', 1]]
     },
     data: {
       q: 'What share of orders shipped late?',
@@ -914,10 +1009,27 @@
         { t: '0.23', who: 'MCP gateway', msg: 'Token and correlation ID c-2d07', on: ['e-gw-genie', 'n-genie'] },
         { t: '0.95', who: 'Genie data', msg: 'Writes SQL over governed Unity Catalog tables' },
         { t: '1.74', who: 'Data agent', msg: 'Polls until the result is ready' },
-        { t: '2.06', who: 'Supervisor', msg: 'Writes the answer with a result table' }
+        { t: '2.06', who: 'Supervisor', msg: 'Writes the answer with a result table' },
+        { t: '2.35', who: 'MLflow', msg: 'Trace saved; judges score the answer', on: ['e-sup-eval', 'n-eval'] }
       ],
       answer: '<p>6.2% of orders shipped late last month, up from 5.1% the month before. Most of the rise came from one region.</p><table><thead><tr><th scope="col">Region</th><th scope="col">Late share</th></tr></thead><tbody><tr><td>North</td><td class="n">4.8%</td></tr><tr><td>South</td><td class="n">9.7%</td></tr><tr><td>West</td><td class="n">4.1%</td></tr></tbody></table>',
-      meta: [['Source', 'governed tables, read through Genie']]
+      meta: [['Source', 'governed tables, read through Genie']],
+      judges: [['SQL fits the question', 1], ['Numbers match the result', 1]]
+    },
+    judged: {
+      q: 'Which table holds refunds?',
+      steps: [
+        { t: '0.00', who: 'Ground truth', msg: 'Test input; known answer refunds_daily' },
+        { t: '0.02', who: 'Supervisor', msg: 'Docs question, sent to the knowledge agent', on: ['n-sup', 'e-sup-know', 'n-know'] },
+        { t: '0.20', who: 'Knowledge agent', msg: 'Calls docs search', on: ['e-know-gw', 'n-gw'] },
+        { t: '0.23', who: 'MCP gateway', msg: 'Token and correlation ID c-58ae', on: ['e-gw-docs', 'n-docs'] },
+        { t: '0.88', who: 'Docs', msg: 'Top result is a retired page', err: true },
+        { t: '1.34', who: 'Supervisor', msg: 'Answers refunds_raw, citing that page' },
+        { t: '1.62', who: 'MLflow', msg: 'Trace saved; judges score the answer', on: ['e-sup-eval', 'n-eval'] }
+      ],
+      answer: '<p>The assistant said <code>refunds_raw</code>; the known answer is <code>refunds_daily</code>. It quoted its source faithfully, so “grounded” passes. Only the check against ground truth catches it.</p><p>The trace shows the cause: search ranked a retired page first.</p>',
+      meta: [['Fix', 'retrieval, not the prompt']],
+      judges: [['Grounded', 1], ['Right agent', 1], ['Correct', 0]]
     }
   };
 
@@ -925,7 +1037,7 @@
   if (demo) {
     var flow = $('.flow', demo), trace = $('#trace'), answer = $('#answer');
     var asked = $('#asked-text'), stepEl = $('#step'), replay = $('#replay');
-    var chips = $$('.chip', demo), timers = [], current = null;
+    var chips = $$('.chip', demo), timers = [], current = null, started = false;
 
     var clear = function () {
       timers.forEach(clearTimeout); timers = [];
@@ -947,7 +1059,8 @@
       flow.classList.add('done');
       var meta = sc.meta.map(function (m) { return '<span>' + m[0] + ': <b>' + m[1] + '</b></span>'; }).join('');
       answer.setAttribute('aria-live', announce ? 'polite' : 'off');
-      answer.innerHTML = sc.answer + '<p class="meta">' + meta + '</p>';
+      var judges = sc.judges.map(function (j) { return '<span>' + j[0] + ': <b' + (j[1] ? '>pass' : ' class="fail">fail') + '</b></span>'; }).join('');
+      answer.innerHTML = sc.answer + '<p class="meta">' + meta + '</p><p class="meta judges' + (reduce ? '' : ' scoring') + '"><span>Judges</span>' + judges + '</p>';
       stepEl.textContent = 'Done';
       replay.disabled = false;
     };
@@ -973,11 +1086,12 @@
       timers.push(setTimeout(function () { finish(sc, announce); }, 400 + n * 620));
     };
 
-    chips.forEach(function (c) { c.addEventListener('click', function () { run(c.getAttribute('data-scenario'), true); }); });
+    chips.forEach(function (c) { c.addEventListener('click', function () { started = true; run(c.getAttribute('data-scenario'), true); }); });
     replay.addEventListener('click', function () { if (current) run(current, true); });
+    // Links elsewhere on the page can start a named replay; the link itself scrolls to the console.
+    $$('[data-play]').forEach(function (a) { a.addEventListener('click', function () { started = true; run(a.getAttribute('data-play'), true); }); });
 
-    // Play the first question once, the first time the console comes into view.
-    var started = false;
+    // Play the first question once, the first time the console comes into view, unless the visitor has already picked one.
     var autostart = function () { if (!started) { started = true; run('failed', false); } };
     if (hasIO) {
       var ioDemo = new IntersectionObserver(function (entries) {
@@ -1024,6 +1138,18 @@
       var open = btn.getAttribute('aria-expanded') !== 'true';
       setOpen(open);
       if (open && !reduce) { panel.classList.remove('opening'); void panel.offsetWidth; panel.classList.add('opening'); }
+    });
+  });
+
+  // Links that point into a closed row open it first, so the jump lands on something visible.
+  $$('[data-open]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var btn = $('[aria-controls="' + a.getAttribute('data-open') + '"]');
+      e.preventDefault();
+      if (btn.closest('.row').hidden) filters[0].click();
+      if (btn.getAttribute('aria-expanded') !== 'true') btn.click();
+      btn.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      btn.focus({ preventScroll: true });
     });
   });
 

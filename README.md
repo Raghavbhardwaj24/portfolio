@@ -22,11 +22,13 @@ Edit `index.html` and commit to `main`. Pages redeploys in about a minute.
 |---|---|
 | Name, tagline, intro, Now / Before / Open to | `<div class="wrap hero">` → `.intro` |
 | Replay questions | the `.chips` buttons inside `<section id="demo">` |
-| Replay steps and answers | the `SCENARIOS` object in the script at the bottom. Each step's `on` list names the diagram parts to light up: `n-...` for boxes, `e-...` for arrows |
+| Replay steps and answers | the `SCENARIOS` object in the script at the bottom. Each step's `on` list names the diagram parts to light up: `n-...` for boxes, `e-...` for arrows. `judges` lists the example judges shown under the answer: `1` for pass, `0` for fail |
 | Measured outcomes | `<section id="impact">`; each number appears twice in a `.readout`, as `data-to` and as the visible text |
-| Projects | `<section id="work">`; each `.row` has a `data-tags` list that decides which filter buttons show it |
+| Projects | `<section id="work">`; each `.row` has a `data-tags` list that decides which filter buttons show it. If you add or remove a row, update the count in the section intro and in `#filter-status` |
 | Career timeline | `<section id="career">`: one `.t-tab` link and one `.t-panel` per point on the line. `data-default` marks the one shown first |
 | Skills | `<section id="toolkit">` |
+| Certification | the hero's `.status` list, the UCL career panel, and `hasCredential` in the JSON-LD block |
+| Links that act | `data-play="name"` starts that replay; `data-open="panel-id"` opens that project row |
 | Email, LinkedIn, CV | `<section id="contact">`, the top bar and the hero buttons |
 | Search-result and link-preview text | the `<meta>` tags and the JSON-LD block in `<head>` |
 | Colours | the `:root` block at the top of `<style>` |
@@ -40,7 +42,7 @@ The page reads fine without JavaScript: every project and career panel is open, 
 
 ## Keeping client work public-safe
 
-Case studies describe architecture and decisions only, and the replay uses made-up data. Before adding anything from a work document, take out:
+Case studies describe architecture and decisions only, and the replay uses made-up data and example judges. Before adding anything from a work document, take out:
 
 - client and internal platform names
 - internal API routes, service accounts and identities
