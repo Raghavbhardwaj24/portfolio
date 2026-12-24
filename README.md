@@ -11,6 +11,7 @@ A static single page with no build step and no third-party requests. GitHub Page
 | `index.html` | The whole site: markup, styles in `<head>`, and the script at the bottom that runs the replay, counters, filters and timeline |
 | `404.html` | Shown for any missing page under `/portfolio/` (uses absolute `/portfolio/...` paths for that reason) |
 | `og.png` | 1200 × 630 preview image shown when the link is shared on LinkedIn, Slack, WhatsApp and similar |
+| `img/` | Screenshots of the two live demos, shown in their project rows |
 | `fonts/` | Atkinson Hyperlegible Next and Mono, self-hosted, with their licence (`OFL.txt`) |
 | `robots.txt` | Allows search engines to index the site |
 

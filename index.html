@@ -41,7 +41,7 @@
       "recognizedBy": { "@type": "Organization", "name": "Databricks" }
     },
     "sameAs": ["https://www.linkedin.com/in/raghav-bharadwaj-204995192"],
-    "knowsAbout": ["Agentic AI", "Multi-agent systems", "Model Context Protocol", "Retrieval-augmented generation", "LLM evaluation", "MLflow", "LangGraph", "Databricks", "Medical imaging"]
+    "knowsAbout": ["Agentic AI", "Multi-agent systems", "PyTorch", "Model Context Protocol", "Retrieval-augmented generation", "LLM evaluation", "MLflow", "LangGraph", "Databricks", "Medical imaging"]
   }
   </script>
 
@@ -313,6 +313,12 @@
   .loop .d-label { fill: var(--fog); font-family: var(--mono); font-size: 10px; }
   .loop .d-lane { fill: var(--fog); font-family: var(--sans); font-size: 11.5px; font-weight: 600; }
 
+  .shot { max-width: 640px; }
+  .shot a { display: block; border: 1px solid var(--grid-strong); border-radius: 12px; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+  .shot a:hover { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(76, 207, 230, .12); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot figcaption { color: var(--fog); font-size: .9rem; margin-top: 10px; }
+
   /* ---------- career scrubber ---------- */
   .timeline { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 44px; }
   .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 15px; height: 1px; background: var(--grid-strong); }
@@ -338,7 +344,7 @@
   .t-panel .points { margin-top: 16px; }
 
   /* ---------- toolkit ---------- */
-  .kits { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px; margin-top: 40px; }
+  .kits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 36px; margin-top: 40px; }
   .kits h3 { font-size: 1.04rem; font-weight: 700; padding-bottom: 10px; border-bottom: 1px solid var(--grid); }
   .kits ul { margin-top: 8px; }
   .kits li { color: var(--fog); padding: 5px 0; }
@@ -360,7 +366,7 @@
   }
   @media (max-width: 720px) {
     body { font-size: 1rem; }
-    .wrap { padding: 0 20px; }
+    .wrap { padding-left: 20px; padding-right: 20px; }
     .band { padding-top: 80px; }
     .console { padding: 18px 16px 16px; }
     .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
@@ -439,7 +445,7 @@
         <a class="btn" href="https://www.linkedin.com/in/raghav-bharadwaj-204995192" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <dl class="status">
-        <div><dt>Now</dt><dd>MSc AI and Medical Imaging, UCL, 2026–27</dd></div>
+        <div><dt>Now</dt><dd>MSc AI and Medical Imaging, UCL, 2026–27. Built alongside it: a <a href="#p-router" data-open="p-router">bank support router</a> and an <a href="#p-eeg" data-open="p-eeg">EEG movement decoder</a></dd></div>
         <div><dt>Before</dt><dd>Four years at Tiger Analytics, most recently Lead, Data &amp; AI Labs</dd></div>
         <div><dt>Certified</dt><dd>Databricks Generative AI Engineer Associate, December 2026</dd></div>
         <div><dt>Open to</dt><dd>AI/ML roles in London: full-time, internship or <span class="nw">fixed-term</span></dd></div>
@@ -556,18 +562,19 @@
 
   <section class="wrap band" id="work" aria-labelledby="work-title">
     <h2 id="work-title">Work</h2>
-    <p class="section-intro">Seven projects, newest first. Filter by the kind of work you’re hiring for, and open any row for the details.</p>
+    <p class="section-intro">Nine projects, newest first. The two I built alongside my MSc have live demos you can try. Filter by the kind of work you’re hiring for, and open any row for the details.</p>
 
     <div class="filters" role="group" aria-label="Filter projects">
       <button type="button" class="filter" data-filter="all" aria-pressed="true">All</button>
       <button type="button" class="filter" data-filter="agentic" aria-pressed="false">Agentic AI</button>
+      <button type="button" class="filter" data-filter="ml" aria-pressed="false">Machine learning</button>
       <button type="button" class="filter" data-filter="evaluation" aria-pressed="false">Evaluation</button>
       <button type="button" class="filter" data-filter="retrieval" aria-pressed="false">Retrieval and search</button>
       <button type="button" class="filter" data-filter="data" aria-pressed="false">Data platforms</button>
       <button type="button" class="filter" data-filter="production" aria-pressed="false">Production engineering</button>
       <button type="button" class="filter" data-filter="research" aria-pressed="false">Research</button>
     </div>
-    <p class="filter-status" id="filter-status" aria-live="polite">Showing all 7 projects</p>
+    <p class="filter-status" id="filter-status" aria-live="polite">Showing all 9 projects</p>
 
     <ul class="worklist">
 
@@ -726,6 +733,74 @@
           </figure>
           <p class="built">Built with Databricks MLflow (tracing, built-in and custom LLM judges, Prompt Registry) and Python.</p>
           <p><a href="#demo" data-play="judged">Watch a judge fail an answer</a></p>
+        </div>
+      </li>
+
+      <li class="row" data-tags="ml evaluation">
+        <h3 class="row-h">
+          <button type="button" class="row-head" aria-expanded="true" aria-controls="p-router">
+            <span class="row-years">2026</span>
+            <span class="row-main"><span class="row-title">Bank support router</span><span class="row-pitch">A small PyTorch model that sorts bank questions, and knows when to ask a person.</span></span>
+            <span class="row-kind">Alongside my MSc</span>
+            <span class="row-chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="row-panel" id="p-router">
+          <p>Customers write to their bank in their own words, typos included. This model reads a question, picks one of 77 topics and sends it to one of eight teams. When it isn’t sure, or the question has nothing to do with banking, it passes it to a person instead of guessing. I built it alongside my MSc at UCL.</p>
+          <h4>Results on 3,080 unseen questions</h4>
+          <ul class="points">
+            <li><span class="n">91.5%</span> get the right topic, against 89.8% for a scikit-learn baseline</li>
+            <li><span class="n">97%</span> are right among the <span class="n">88%</span> it answers by itself</li>
+            <li><span class="n">92.4%</span> in total when a small open-source LLM gives a second opinion on the unsure ones and its pick is followed</li>
+          </ul>
+          <h4>What makes it usable</h4>
+          <ul class="points">
+            <li><b>Confidence it can act on.</b> The confidence is calibrated, and anything under 75% goes to a person. That cut-off allows for typos, because customers make them.</li>
+            <li><b>No server.</b> The model is 2.2 MB and runs in the browser, so nothing a visitor types leaves the page.</li>
+            <li><b>A release bar.</b> The build fails if accuracy, hand-over quality, off-topic handling or download size slips.</li>
+          </ul>
+          <figure class="shot">
+            <a href="https://raghavbhardwaj24.github.io/bank-support-router/" target="_blank" rel="noopener"><img src="img/bank-support-router.webp" width="1200" height="700" loading="lazy" alt="The router’s page. The question “Why was I charged twice for my coffee?” goes to the card payments team with over 99% confidence."></a>
+          </figure>
+          <p class="built">Built with PyTorch, scikit-learn, SmolLM2-135M and plain JavaScript, on the public BANKING77 and CLINC150 datasets.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://raghavbhardwaj24.github.io/bank-support-router/" target="_blank" rel="noopener">Try the live demo</a>
+            <a class="btn" href="https://github.com/Raghavbhardwaj24/bank-support-router" target="_blank" rel="noopener">Code on GitHub</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="row" data-tags="ml research">
+        <h3 class="row-h">
+          <button type="button" class="row-head" aria-expanded="true" aria-controls="p-eeg">
+            <span class="row-years">2026</span>
+            <span class="row-main"><span class="row-title">EEG movement decoder</span><span class="row-pitch">Works out which movement someone is imagining, from their brain waves, as they arrive.</span></span>
+            <span class="row-kind">Alongside my MSc</span>
+            <span class="row-chev" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="row-panel" id="p-eeg">
+          <p>Nine people imagined moving their left hand, right hand, feet or tongue while electrodes recorded their brain waves. A small PyTorch network reads that signal as it arrives and answers every 120 ms. It never looks ahead, so its scores hold for live use. I built it alongside my MSc in AI and Medical Imaging at UCL.</p>
+          <h4>Results on a day it never trained on</h4>
+          <ul class="points">
+            <li><span class="n">72%</span> right after 2.5 seconds, against 66% for a classical method and 25% for guessing</li>
+            <li>Ahead of the classical method for all <span class="n">9</span> people</li>
+            <li><span class="n">0.1 ms</span> of computing for each 120 ms of signal</li>
+          </ul>
+          <h4>What the tests showed</h4>
+          <ul class="points">
+            <li><b>It listens to the right place.</b> Without the seven electrodes over the movement area, accuracy falls from 74.5% to 44.1%. Without seven others, it only falls to 64.8%.</li>
+            <li><b>The learned filters do most of the work.</b> Swapping the GRU for a plain running average costs only 1 to 2 points.</li>
+            <li><b>Nothing leaks.</b> Every setting was chosen on day one, and tests scramble the future to check that no earlier answer moves.</li>
+          </ul>
+          <figure class="shot">
+            <a href="https://raghavbhardwaj24.github.io/neuro-rnn-decoder/" target="_blank" rel="noopener"><img src="img/eeg-movement-decoder.webp" width="1200" height="854" loading="lazy" alt="The decoder’s page. Asked to imagine the right hand, the person’s rhythm fades over the left side of the head, and the network answers “right hand” with 94% confidence."></a>
+          </figure>
+          <p class="built">Built with PyTorch, MNE, MOABB, pyRiemann, scikit-learn and plain JavaScript, on the public BCI Competition IV 2a recordings from Graz University of Technology.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://raghavbhardwaj24.github.io/neuro-rnn-decoder/" target="_blank" rel="noopener">Try the live demo</a>
+            <a class="btn" href="https://github.com/Raghavbhardwaj24/neuro-rnn-decoder" target="_blank" rel="noopener">Code on GitHub</a>
+          </div>
         </div>
       </li>
 
@@ -892,6 +967,7 @@
         <ul class="points">
           <li>Learning to work with imaging data properly and to build models that are genuinely useful for disease detection</li>
           <li>Dissertation topic: deep-learning segmentation in digital neuropathology, benchmarking Attention U-Net and HookNet</li>
+          <li>Two PyTorch projects built alongside the course, both with live demos: a <a href="#p-router" data-open="p-router">bank support router</a> and an <a href="#p-eeg" data-open="p-eeg">EEG movement decoder</a></li>
           <li>Databricks Certified Generative AI Engineer Associate, December 2026</li>
           <li>Open to AI/ML roles in London: full-time, internship or fixed-term</li>
         </ul>
@@ -905,6 +981,10 @@
       <div>
         <h3>Agentic AI</h3>
         <ul><li>LangGraph and LangChain</li><li>MCP servers and gateways</li><li>Supervisor routing</li><li>Human-in-the-loop review</li></ul>
+      </div>
+      <div>
+        <h3>Machine learning</h3>
+        <ul><li>PyTorch and scikit-learn</li><li>LSTM, GRU and convolutional networks</li><li>Calibrated confidence</li><li>Cross-validation and leak checks</li></ul>
       </div>
       <div>
         <h3>Evaluation and tracing</h3>
